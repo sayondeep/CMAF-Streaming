@@ -90,3 +90,16 @@ plan and log are carried over into this folder when the move is complete.
   list of WebRTC namespaces) and no `chip::`.
 - **Result:** desktop 211 tests, 0 failed, no warnings; P4 (P4+C5 core
   board, ESP-IDF v6.0.3) 211 tests, 0 failed.
+
+## M5 — The browser pages come too
+
+- **What:** `web/dash.html`, `dashjs.html`, `hls.html`, `mse.html` and
+  `record.html`, moved from CoreRTC unchanged. They were left behind in M1,
+  yet the recorder's tools and tests already named them: `mp4_segment` and
+  `cmaf_ingest` print `web/hls.html?url=…`, `mp4_split` writes the
+  `pieces.json` that `mse.html` reads, and the Chrome captures in
+  `tests/data` were recorded with `record.html`. A move is finished when
+  nothing the moved code points to was left behind.
+- **Still to do:** the pages, like several tool comments and
+  `apps/pavs_check.py`, name `build-cmaf/`, CoreRTC's folder for the
+  recorder's build. Here the build folder is `build/`.
