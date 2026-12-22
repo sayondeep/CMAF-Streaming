@@ -54,3 +54,11 @@ cmake --build build -j
 
 The first configure downloads Mbed TLS 4.1.1 (see `cmake/mbedtls.cmake` to use
 a local copy).
+
+## Plan and history
+
+- [docs/PLAN.md](docs/PLAN.md): the plan the recorder was built to, step by
+  step (track C1, written in CoreRTC until 2026-12-22).
+- [docs/HISTORY.md](docs/HISTORY.md): what each of those steps did and found.
+- [docs/LOG.md](docs/LOG.md): what happened since it became a project of its
+  own.

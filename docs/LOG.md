@@ -103,3 +103,17 @@ plan and log are carried over into this folder when the move is complete.
 - **Still to do:** the pages, like several tool comments and
   `apps/pavs_check.py`, name `build-cmaf/`, CoreRTC's folder for the
   recorder's build. Here the build folder is `build/`.
+
+## M6 — The plan and the history come too
+
+- **What:** the recorder's plan (track C1) and its log, written in CoreRTC's
+  `webrtc.md` while it lived there, are `docs/PLAN.md` and
+  `docs/HISTORY.md`, unchanged under a short header that says what the old
+  paths are called now.
+- **What stayed in CoreRTC:** what is about the code that stayed there. The
+  table of Matter's Push AV rules, the Matter camera's rows (C1.24b's camera
+  side, C1.25a–c, C1.29, C1.30) and their log entries, and the move's own
+  entries. Matter is how one camera uses the recorder, not part of it.
+- **Checked:** every line of the old section is in exactly one of the three
+  files, except the three rewritten on purpose (CoreRTC's section title and
+  two of its rules for the two lines of work).
