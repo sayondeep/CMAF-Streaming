@@ -1,0 +1,14 @@
+# desktop builds
+build/
+build-*/
+# ESP-IDF builds (the P4 test app and examples)
+**/build_*/
+**/managed_components/
+**/sdkconfig
+**/sdkconfig.old
+# Python
+__pycache__/
+.DS_Store
+# test_apps build with several ESP-IDF versions and have no managed components:
+# their lock file would only record the IDF version of the last build.
+test_apps/**/dependencies.lock

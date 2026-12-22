@@ -1,0 +1,8 @@
+version: "0.1.0"
+description: >-
+  CMAF recorder: H.264 frames in, CMAF segments with HLS playlists and DASH
+  manifests out, uploaded over HTTP/2 + TLS. No camera, streaming stack or
+  Matter inside.
+dependencies:
+  # Mbed TLS 4 (the PSA Crypto API), which ESP-IDF ships from 6.0.
+  idf: ">=6.0"

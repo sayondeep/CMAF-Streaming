@@ -1,0 +1,7 @@
+# ESP-IDF's single-app table with a 4 MB app instead of 1 MB: all tests and
+# their tests/data files are one binary. Flashing writes only the binary.
+#
+# Name,   Type, SubType, Offset,  Size, Flags
+nvs,      data, nvs,     ,        0x6000,
+phy_init, data, phy,     ,        0x1000,
+factory,  app,  factory, ,        4M,

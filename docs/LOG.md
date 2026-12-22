@@ -1,0 +1,68 @@
+# Log
+
+What each step taught, newest last. The project's earlier history (steps
+C1.0 to C1.25c, 1–22 December 2026) happened inside CoreRTC, a WebRTC
+learning project, where the recorder was written as a library of its own; its
+plan and log are carried over into this folder when the move is complete.
+
+## M1 — The recorder becomes a project of its own
+
+- **Why a separate project:** nothing in the recorder needs WebRTC. It turns
+  encoded H.264 frames into CMAF segments, HLS playlists and DASH manifests and
+  uploads them. A WebRTC stack is one possible source of frames, a camera's
+  encoder is another, Matter's Push AV is one user.
+- **What came along:** the recorder's own folders (`src/mp4`, `hls`, `dash`,
+  `http2`, `ingest`, `upload`, `recorder`, `tls`), its tests, tools and the
+  Matter example, and the base it stands on (`src/core`, `platform`, `crypto`,
+  `h264`). The base files were found by following every `#include` from the
+  recorder's sources, its tests and its tools, until nothing new turned up:
+  146 files, nothing outside them.
+- **The base is the recorder's own now.** CoreRTC keeps its copy for its
+  WebRTC stack. Two projects, two copies, each changed for its own needs.
+- **One folder, two builds:** the top-level `CMakeLists.txt` registers an
+  ESP-IDF component when ESP-IDF reads it (`ESP_PLATFORM`), and builds a
+  library, the tests and the tools on a desktop otherwise. The file lists live
+  once, in `cmake/sources.cmake`.
+- **Started from** CoreRTC commit 05dd10d: every copied file byte-identical, the
+  desktop build passing all 211 tests.
+
+## M2 — Another project can build the recorder inside its own
+
+- **The case:** CoreRTC (and later a camera project) adds this folder with
+  `add_subdirectory()` and links `cmaf_recorder::cmaf_recorder`. Two things
+  would go wrong if the folder always built everything: its `tests` program
+  clashes with the parent's target of the same name, and a second Mbed TLS
+  would be fetched next to the parent's, which CoreRTC builds with its own
+  configuration (DTLS-SRTP).
+- **Top level or not:** `CMAKE_SOURCE_DIR == CMAKE_CURRENT_SOURCE_DIR` means
+  this folder is the project. Only then: `project()`, the C++ standard, the
+  warning flags, the tests, the tools and the Matter example. As a sub-project
+  it defines the library and returns. (CMake 3.21's `PROJECT_IS_TOP_LEVEL` says
+  the same; computing it keeps 3.16 working.)
+- **C++17 travels with the library** (`target_compile_features`), so a parent
+  that sets no standard still compiles it right.
+- **Mbed TLS:** `cmake/mbedtls.cmake` links the parent's three libraries if
+  those targets already exist, and fetches its own only if not. The parent has
+  to bring its Mbed TLS in before `add_subdirectory()` of the recorder.
+- **Paths:** the test data path is now relative to this folder
+  (`CMAKE_CURRENT_SOURCE_DIR`), not to whichever project is on top.
+- **Checked:** the 211 tests still pass here. Two throwaway parents, each with
+  its own `tests` target: one with its own Mbed TLS (one copy built, the
+  parent's), one without (the recorder fetched its own). Both build with no
+  warnings and run.
+
+## M3 — The recorder's own test app on the ESP32-P4
+
+- **`test_apps/unit_tests`** (ESP-IDF's place for a component's tests): the
+  desktop test files unchanged, plus the Matter example and the test-picture
+  encoder they test with. The lists come from `cmake/sources.cmake`, the same
+  ones the desktop build reads, so a new test is added in one place.
+- **The component is this repository's top folder**: `EXTRA_COMPONENT_DIRS`
+  names it directly, and a folder with a `CMakeLists.txt` there is one
+  component named after the folder. `COMPONENTS main` keeps Wi-Fi and Bluetooth
+  out: the tests need no network beyond 127.0.0.1.
+- **Settings it needs of its own** (`sdkconfig.defaults`): PSRAM, certificate
+  and signing-request writing, TLS 1.3, certificate dates (`HAVE_TIME_DATE`),
+  16 sockets, a 32 KB main task stack, a 4 MB app partition.
+- **Result** on the P4 of the P4+C5 core board, ESP-IDF v6.0.3: **211 tests,
+  0 failed**, the main task's stack never below 7 KB free. Binary 1.6 MB.
