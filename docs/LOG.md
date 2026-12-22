@@ -145,3 +145,28 @@ plan and log are carried over into this folder when the move is complete.
   the six invalid uploads.
 - **Not run:** `player_demo.sh`.
 - Desktop: 211 tests, 0 failed.
+
+## M8 — A substitute counts on: the fragment number of a replaced segment
+
+- **Found on the P4** (CoreRTC's recorder_demo, the first board run from
+  this repository, 2.4 GHz): four segments could not get out in time and
+  were replaced by filler, as designed, and `cmaf_check` refused the
+  recording at the first one: "sequence number 1 after 10: fragments must
+  count up". A substitute is made by a segmenter of its own
+  (`IngestSession::replace_lost`), and that segmenter's `mfhd` started at 1.
+  ISO 14496-12 §8.8.5: a track's fragments count up in the order they occur
+  (livesim2 numbers segments by it). The code is from C1.23a; players then
+  played on, and the check there looked at the substitutes alone, never at
+  the track across them.
+- **Fix:** `SegmenterConfig::first_sequence` (the first moof's number,
+  default 1) and `SegmentInfo::first_sequence` (each segment's first moof);
+  a substitute starts at the lost segment's own number. One moof per
+  segment: exactly its number again. A lost chunked segment (several moofs)
+  becomes one moof: the numbers jump, still counting up.
+- **Test:** `upload_lost_segments_are_replaced_by_filler` now checks the
+  whole stored track, header and segments 1–10 in order, with
+  `check_cmaf`. Without the fix it fails as the board did ("sequence number
+  1 after 1"); with it, 211 tests, 0 failed.
+- **On the P4** again, the upload limited to 800 kbit/s so that segments are
+  certainly replaced: 31 segments, about half of them substitutes, and
+  `cmaf_check` passes every rule over the whole track; it plays in dash.js.

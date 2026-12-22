@@ -98,6 +98,12 @@ struct SegmenterConfig {
   // another reason (a viewer's request) shortly before the grid point does not cut the segment early.
   uint32_t early_keyframe_ms = 0;
   uint64_t first_segment = 1;      // number of the first segment (Matter's Push AV sets 1001)
+  // The mfhd sequence number of the first moof; every moof after it counts up by one. ISO
+  // 14496-12 §8.8.5: a track's fragments count up in the order they occur. A substitute for a
+  // lost segment (IngestSession::replace_lost) is made by a segmenter of its own: it starts at
+  // the lost segment's first number (SegmentInfo::first_sequence), so the track still counts up
+  // across it. Must not be 0.
+  uint32_t first_sequence = 1;
   bool styp = true;                // start every segment with a styp box
 
   // C1.15c. A pair of times that are the same moment: a media time (ticks) and
@@ -161,6 +167,7 @@ struct SegmentInfo {
   uint64_t duration = 0;     // ticks — what EXTINF and <S d=> must say
   size_t bytes = 0;
   uint32_t chunks = 0;       // moof + mdat pairs
+  uint32_t first_sequence = 0;  // the mfhd sequence number of its first moof
   uint32_t frames = 0;
   // Which slot of the grid (first start + k × SegmentDuration) this segment starts in.
   // Numbers count segments; slots count SegmentDurations. They stay equal as long as the

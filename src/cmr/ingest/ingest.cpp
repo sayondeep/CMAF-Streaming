@@ -782,6 +782,7 @@ bool IngestSession::replace_lost(const std::string& path, std::string* error) {
   mp4::SegmenterConfig sc = segment_config_;
   sc.track_id = t.config.video.track_id;
   sc.first_segment = info.number;
+  sc.first_sequence = info.first_sequence ? info.first_sequence : 1;  // its moof takes the lost one's number
   sc.grid_origin = info.start;
   sc.chunk_ms = 0;
   sc.last_brand_in_band = false;

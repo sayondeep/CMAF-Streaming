@@ -15,6 +15,7 @@
 #include "cmr/http2/connection.h"
 #include "cmr/http2/hpack.h"
 #include "cmr/http2/message.h"
+#include "cmr/mp4/cmaf.h"
 #include "cmr/ingest/ingest.h"
 #include "cmr/ingest/receiver.h"
 #include "test.h"
@@ -641,6 +642,17 @@ TEST(upload_lost_segments_are_replaced_by_filler) {
     CHECK(b.size() < 6000);
     CHECK(std::search(b.begin(), b.end(), std::begin("slat"), std::begin("slat") + 4) != b.end());
   }
+  // The track as a player reads it, header and segments in order, is still one valid CMAF track:
+  // the fragments count up across the substitutes (found on the P4: each substitute started its
+  // mfhd at 1 again, and cmaf_check refused the recording at the first one).
+  Bytes whole = server.store["video/init.cmfv"];
+  for (int n = 1; n <= 10; n++) {
+    const Bytes& s = server.store["video/segment-" + std::to_string(n) + ".cmfv"];
+    whole.insert(whole.end(), s.begin(), s.end());
+  }
+  std::string why;
+  CHECK(mp4::check_cmaf(whole.data(), whole.size(), &why).has_value());
+  if (!why.empty()) std::printf("  %s\n", why.c_str());
   CHECK(!session.replace_lost("video/segment-99.cmfv", &error));  // not one of its segments
 }
 

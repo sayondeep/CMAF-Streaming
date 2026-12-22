@@ -107,7 +107,8 @@ Segmenter::Segmenter(const SegmenterConfig& config, SegmentSink& sink)
       chunk_(config.track_id),
       segment_ticks_(uint64_t(config.segment_ms) * config.timescale / 1000),
       chunk_ticks_(uint64_t(config.chunk_ms) * config.timescale / 1000),
-      tolerance_(early_ticks(config, segment_ticks_)) {}
+      tolerance_(early_ticks(config, segment_ticks_)),
+      sequence_(config.first_sequence ? config.first_sequence - 1 : 0) {}
 
 void Segmenter::emit(const uint8_t* data, size_t size) {
   sink_.on_bytes(data, size);
@@ -159,6 +160,7 @@ bool Segmenter::close_chunk(uint64_t end_time, bool last, std::string* error) {
   const uint64_t first_time = chunk_.first_time();
   if (!chunk_.finish_header(sequence_ + 1, end_time, header_, error)) return false;
   sequence_++;
+  if (segment_.chunks == 0) segment_.first_sequence = sequence_;
   if (index) {
     const uint64_t referenced = (header_.size() - moof_at) + chunk_.media().size();  // moof + mdat
     if (referenced > 0x7fffffffu) return fail(error, "a segment too large for its index (2 GB)");
