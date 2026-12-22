@@ -117,3 +117,24 @@ plan and log are carried over into this folder when the move is complete.
 - **Checked:** every line of the old section is in exactly one of the three
   files, except the three rewritten on purpose (CoreRTC's section title and
   two of its rules for the two lines of work).
+
+## M7 — One build folder, and the reference server from here
+
+- **What:** every tool, script and page named `build-cmaf/`, CoreRTC's folder
+  for the recorder's build (M5's "still to do"): now `build/`, this
+  repository's only build folder. 25 files, comments and paths only. The
+  history in `docs/` keeps the old name; its header says so.
+- **The reference-server checks run from this repository** (push_av_server
+  from `~/chip/connectedhomeip`, unchanged; venv, certificates and outputs in
+  `build/receivers/`, made on the first run):
+  - `pavs_check.py` (curl pushes the Matter example's uploads): 6 of 6 as
+    expected. Interface-1 and DASH pass; HLS refused at the server's two known
+    issues.
+  - `--client pushav --device-key` (the recorder itself through its C
+    interface, the client key made in PSA and signed by the server): 7 of 7,
+    including two clips and abort-then-clip.
+  - `--patched` (a throwaway copy of the server with `apps/pavs_patches/`):
+    6 of 6, our HLS passes completely.
+- **Not run:** `receivers_check.py` (livesim2 and nagare in Docker; needs
+  Colima) and `player_demo.sh`.
+- Desktop: 211 tests, 0 failed.

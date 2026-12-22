@@ -1,12 +1,12 @@
 // tls_device — Step C1.19b: the device side of a certificate request, from the
 // command line: a persistent P-256 key in PSA, its CSR, a nonce signature.
 //
-//   ./build-cmaf/tls_device csr <dir> <id> <out.csr.pem> [--subject S] [--nonce HEX]
+//   ./build/tls_device csr <dir> <id> <out.csr.pem> [--subject S] [--nonce HEX]
 //       makes the key <id> in <dir> (PSA keeps persistent keys as files in the
 //       current folder: this tool works in <dir>) unless it is there already,
 //       writes its CSR as PEM, prints the public key — and with --nonce the
 //       nonce signature (r ‖ s, hex), as Matter's ClientCSR returns it
-//   ./build-cmaf/tls_device destroy <dir> <id>
+//   ./build/tls_device destroy <dir> <id>
 //
 // The key never leaves PSA: h2_upload --psa-key <id> --psa-dir <dir> signs with
 // it in the TLS handshake. Then e.g.  openssl req -in out.csr.pem -verify -noout

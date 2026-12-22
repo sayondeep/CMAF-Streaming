@@ -2,7 +2,7 @@
 // played as a camera → IngestSession → Uploader → SocketDriver → the network.
 // Every event the uploader reports is printed, with the time.
 //
-//   ./build-cmaf/upload_check <in.h264> <url> [--interface cmaf|dash|hls] [--segment-ms N]
+//   ./build/upload_check <in.h264> <url> [--interface cmaf|dash|hls] [--segment-ms N]
 //                             [--chunk-ms N] [--seconds S] [--ca root.pem] [--cert chain.pem
 //                             --key key.pem] [--name host] [--budget BYTES] [--connect-timeout MS]
 //

@@ -1,7 +1,7 @@
 // h2_upload — Step C1.18b: uploads over HTTP/2 (h2c, prior knowledge) with our
 // own client. Two modes:
 //
-//   ./build-cmaf/h2_upload replay <out_dir> <ip> <port> [--prefix /p/] [--parallel]
+//   ./build/h2_upload replay <out_dir> <ip> <port> [--prefix /p/] [--parallel]
 //       every request of a cmaf_ingest / matter_push_av folder (uploads.txt) —
 //       the HTTP/2 counterpart of ingest_push.sh. In order, each after the
 //       previous one was answered: the upload order is a rule (DASH-IF "segment,
@@ -10,7 +10,7 @@
 //       --parallel: all at once, as far as the server's stream limit allows —
 //       HTTP/2's multiplexing, but the answers then come in any order
 //
-//   ./build-cmaf/h2_upload live <in.h264> <ip> <port> [--interface cmaf|dash]
+//   ./build/h2_upload live <in.h264> <ip> <port> [--interface cmaf|dash]
 //                         [--segment-ms N] [--chunk-ms N] [--cancel-at S] [--prefix /p/]
 //       the clip played as a camera, in real time; each segment's request starts
 //       with the segment and its chunks leave as the segmenter makes them

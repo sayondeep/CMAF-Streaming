@@ -10,7 +10,7 @@
   fetches, the dynamic -> static switch, the end, any error.
 
       python3 -m http.server 8000                      (from the repository root)
-      open "http://localhost:8000/web/dashjs.html?url=/build-cmaf/ours/session_d/index.mpd"
+      open "http://localhost:8000/web/dashjs.html?url=/build/ours/session_d/index.mpd"
 
   Options: ?url=<manifest.mpd>   &seconds=<n> stop reporting after n seconds (default 40)
            &post=<url>           scripted runs: POST the log there when done
@@ -26,7 +26,7 @@
 <script src="https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/umd/dash.all.min.js"></script>
 <script>
 const q = new URLSearchParams(location.search);
-const url = new URL(q.get('url') || '/build-cmaf/ours/session_d/index.mpd', location.href).href;
+const url = new URL(q.get('url') || '/build/ours/session_d/index.mpd', location.href).href;
 const seconds = Number(q.get('seconds') || 40);
 const out = document.getElementById('log');
 const began = performance.now();

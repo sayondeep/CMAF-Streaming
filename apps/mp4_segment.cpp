@@ -3,7 +3,7 @@
 // Push AV session. (That layout and the numbering from 1001 are the Matter
 // choices this tool still makes; they move to examples/matter_push_av in C1.15.)
 //
-//   ./build-cmaf/mp4_segment <in.h264> <session_dir> [segment_ms] [chunk_ms] [live_seconds] [--fps N]
+//   ./build/mp4_segment <in.h264> <session_dir> [segment_ms] [chunk_ms] [live_seconds] [--fps N]
 //
 //   <session_dir>/index.m3u8                 the multivariant playlist      (upload 1)
 //   <session_dir>/video/index.m3u8           the media playlist             (upload 2: initial; upload 5: final)
@@ -25,17 +25,17 @@
 // two more lines after each segment, ENDLIST at the end. Serve the folder and
 // open the playlist while it runs:
 //
-//   ./build-cmaf/mp4_segment clip.h264 build-cmaf/live 2000 500 60 &
-//   web/hls.html?url=/build-cmaf/live/index.m3u8        (or the same URL in Safari)
+//   ./build/mp4_segment clip.h264 build/live 2000 500 60 &
+//   web/hls.html?url=/build/live/index.m3u8        (or the same URL in Safari)
 //
 // What is simulated: the source (a file, with perfectly even frame times) and
 // who updates the playlist (this tool; in Push AV the SERVER appends the lines
 // from each upload's X-EXTINF-duration header).
 //
-//   ./build-cmaf/cmaf_check <session_dir>/video/video.init <session_dir>/video/segment_*.m4s
-//   ./build-cmaf/hls_dump <session_dir>/video/index.m3u8
+//   ./build/cmaf_check <session_dir>/video/video.init <session_dir>/video/segment_*.m4s
+//   ./build/hls_dump <session_dir>/video/index.m3u8
 //   web/hls.html?url=/<session_dir>/index.m3u8
-//   ./build-cmaf/dash_dump <session_dir>/index.mpd
+//   ./build/dash_dump <session_dir>/index.mpd
 //   web/dash.html?url=/<session_dir>/index.mpd       web/dashjs.html?url=/<session_dir>/index.mpd
 
 #include <chrono>

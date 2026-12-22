@@ -1,7 +1,7 @@
 /* pushav — Step C1.20b: record an .h264 file to a publishing point, in plain C,
  * through the recorder's C interface (src/cmr/recorder/cmaf_recorder.h) only.
  *
- *   ./build-cmaf/pushav <in.h264> <url> [--interface cmaf|dash|hls] [--segment-ms N] [--chunk-ms N]
+ *   ./build/pushav <in.h264> <url> [--interface cmaf|dash|hls] [--segment-ms N] [--chunk-ms N]
  *                       [--fps F] [--seconds S] [--speed X] [--ca root.pem] [--cert chain.pem]
  *                       [--key key.pem | --psa-key ID --psa-dir DIR] [--matter] [--reference-server]
  *                       [--triggered --clip START:LENGTH ... [--clip-folders]] [--upload-rate BPS]

@@ -2,8 +2,8 @@
 """gen_test_certs.py — Step C1.19a: certificates and keys FOR TESTS ONLY, made with the openssl CLI.
 
     python3 apps/gen_test_certs.py --inc tests/tls_test_certs.inc   # the unit tests' set (committed)
-    python3 apps/gen_test_certs.py --pem build-cmaf/tls             # PEM files for the tools (h2_receiver, h2_upload)
-    python3 apps/gen_test_certs.py --pem-from-inc tests/tls_test_certs.inc build-cmaf/tls_inc
+    python3 apps/gen_test_certs.py --pem build/tls             # PEM files for the tools (h2_receiver, h2_upload)
+    python3 apps/gen_test_certs.py --pem-from-inc tests/tls_test_certs.inc build/tls_inc
                     # PEM files of the COMMITTED set (C1.24a: the board embeds it; the Mac's receiver must match)
 
 The set, valid 2025-2045 unless said otherwise:

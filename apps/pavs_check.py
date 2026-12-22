@@ -3,29 +3,29 @@
 
     python3 apps/pavs_check.py              the server from ~/chip/connectedhomeip
     python3 apps/pavs_check.py --master     the server from connectedhomeip master (a shallow
-                                            clone in build-cmaf/receivers/, never your checkout)
+                                            clone in build/receivers/, never your checkout)
     python3 apps/pavs_check.py --server-src DIR
     python3 apps/pavs_check.py --patched    a THROWAWAY copy of the server with our patches
                                             (apps/pavs_patches/, see its README.md)
     python3 apps/pavs_check.py --patch 0001 only the patches whose names start like this
-    python3 apps/pavs_check.py --client ours   push with OUR client (build-cmaf/h2_upload: our TLS 1.3,
+    python3 apps/pavs_check.py --client ours   push with OUR client (build/h2_upload: our TLS 1.3,
                                             HTTP/2 and HPACK, C1.16-C1.19a) instead of curl
     python3 apps/pavs_check.py --client pushav [--device-key]
-                                            the RECORDER (C1.20b): build-cmaf/pushav, plain C over
+                                            the RECORDER (C1.20b): build/pushav, plain C over
                                             cmaf_recorder.h with Matter's profile, plays the clip as a
                                             camera (x4) — one stream, so the two-stream case is skipped
     python3 apps/pavs_check.py --client ours --device-key
                                             Matter's certificate flow (C1.19b): a P-256 key made in
-                                            PSA by build-cmaf/tls_device, its CSR signed by the
+                                            PSA by build/tls_device, its CSR signed by the
                                             server (/certs/{name}/sign), every upload with that
                                             certificate and the key still inside PSA
 
-What it does, all in the git-ignored build-cmaf/receivers/:
+What it does, all in the git-ignored build/receivers/:
   1. a Python 3.12 venv with the server's requirements and its Hypercorn patch (the server
      cannot see client certificates without it) — made once, reused;
   2. the server, UNCHANGED, on localhost, strict mode; a device certificate from it;
-  3. Matter uploads made by build-cmaf/matter_push_av from a clip (default
-     build-cmaf/base720.h264), pushed with apps/ingest_push.sh over HTTP/2 with the
+  3. Matter uploads made by build/matter_push_av from a clip (default
+     build/base720.h264), pushed with apps/ingest_push.sh over HTTP/2 with the
      client certificate, one server stream per case;
   4. the server's own verdict (its stream.json) compared with what we EXPECT.
 
@@ -38,7 +38,7 @@ must pass completely. If anything comes out differently, the server (or our outp
 changed: look, then update expected().
 
 The patches never touch your checkout or this repo's tree: the server is copied into
-build-cmaf/receivers/pavs_check/server-src and patched there. A patch that no longer
+build/receivers/pavs_check/server-src and patched there. A patch that no longer
 applies most likely means upstream changed that code — perhaps fixed it: check, and drop it.
 
 Exit status 0: every case as expected. Tooling, not product.
@@ -56,7 +56,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-BUILD = REPO / "build-cmaf"
+BUILD = REPO / "build"
 RECEIVERS = BUILD / "receivers"
 DEFAULT_SRC = Path.home() / "chip" / "connectedhomeip" / "src" / "tools" / "push_av_server"
 
@@ -173,10 +173,10 @@ def main():
 
     tool = BUILD / "matter_push_av"
     if not tool.exists():
-        sys.exit(f"{tool} missing: build the recorder first (cmake --build build-cmaf)")
+        sys.exit(f"{tool} missing: build the recorder first (cmake --build build)")
     if not Path(args.clip).exists():
         sys.exit(f"{args.clip} missing; e.g. ffmpeg -f lavfi -i testsrc2=size=1280x720:rate=25 -t 10 "
-                 "-c:v libx264 -profile:v baseline -g 25 -bf 0 -pix_fmt yuv420p build-cmaf/base720.h264")
+                 "-c:v libx264 -profile:v baseline -g 25 -bf 0 -pix_fmt yuv420p build/base720.h264")
     src = server_source(args)
     if not (src / "src" / "server.py").exists():
         sys.exit(f"no push_av_server in {src}")

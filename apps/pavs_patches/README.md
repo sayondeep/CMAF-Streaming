@@ -16,7 +16,7 @@ Interface-1 (what certification covers today; Interface-2 DASH and HLS are still
 ## Rules
 
 - **Never in the server's own tree.** `apps/pavs_check.py --patched` copies the server into the
-  git-ignored `build-cmaf/receivers/pavs_check/server-src/` and patches that copy. Neither the
+  git-ignored `build/receivers/pavs_check/server-src/` and patches that copy. Neither the
   connectedhomeip checkout nor this repository ever holds a modified server.
 - **Certification-like runs use the unchanged server.** `python3 apps/pavs_check.py` (no
   option) is the run that says what a test lab would see today.
@@ -45,7 +45,7 @@ python3 apps/pavs_check.py --master ...     # the server from connectedhomeip ma
 ```
 
 The venv (with Hypercorn's own patch, which the server needs to see client certificates),
-certificates and outputs are made in `build-cmaf/receivers/`.
+certificates and outputs are made in `build/receivers/`.
 
 ---
 

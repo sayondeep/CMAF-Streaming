@@ -2,7 +2,7 @@
 // prior knowledge"), on 127.0.0.1 only. Every frame in and out is printed, like
 // `nghttp -v`, and every header block decoded.
 //
-//   ./build-cmaf/h2_server [port] [--quiet]                (default 8080)
+//   ./build/h2_server [port] [--quiet]                (default 8080)
 //   curl --http2-prior-knowledge http://127.0.0.1:8080/    a real HTTP/2 client (nghttp2 inside)
 //   nghttp -v http://127.0.0.1:8080/                       nghttp2's own client, frame by frame
 //   h2spec -h 127.0.0.1 -p 8080                            the HTTP/2 conformance suite

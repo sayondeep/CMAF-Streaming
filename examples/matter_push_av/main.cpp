@@ -2,7 +2,7 @@
 // Stream Transport would upload it — every request, in order, written to a
 // folder (like cmaf_ingest) for apps/ingest_push.sh to replay.
 //
-//   ./build-cmaf/matter_push_av <in.h264> <out_dir> [options]
+//   ./build/matter_push_av <in.h264> <out_dir> [options]
 //
 //     --interface 1|dash|hls   CMAFInterface: Interface-1, Interface-2 DASH or HLS (default 1)
 //     --segment-ms N           SegmentDuration (default 4000)

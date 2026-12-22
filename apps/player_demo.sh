@@ -3,7 +3,7 @@
 #
 #   apps/player_demo.sh [live|clips] [seconds]        (default: live 300)
 #
-#   live   pushav records build-cmaf/base720.h264 as a camera, in real time, looping, for `seconds`
+#   live   pushav records build/base720.h264 as a camera, in real time, looping, for `seconds`
 #          (DASH, 2 s segments). Paste the printed URL into the DASH-IF reference player
 #          https://reference.dashif.org/dash.js/nightly/samples/dash-if-reference-player/index.html
 #          while it runs: a live stream (type="dynamic"); when it ends the MPD becomes static.
@@ -19,7 +19,7 @@ set -u
 cd "$(dirname "$0")/.."
 mode="${1:-live}"
 seconds="${2:-300}"
-B=build-cmaf
+B=build
 T=$B/tls
 OUT=$B/player_demo
 for f in $B/h2_receiver $B/pushav $B/base720.h264; do

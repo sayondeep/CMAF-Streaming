@@ -2,7 +2,7 @@
 // Media Ingest out — every HTTP request a sender would make, in order, written
 // to a folder instead of a network (sending is HTTP/2, C1.16–C1.19).
 //
-//   ./build-cmaf/cmaf_ingest <in.h264> <out_dir> [options]
+//   ./build/cmaf_ingest <in.h264> <out_dir> [options]
 //
 //     --interface cmaf|dash|hls   DASH-IF Interface-1 (default), Interface-2 DASH or HLS
 //     --no-mpd                    Interface-1 without the MPD first
@@ -26,8 +26,8 @@
 //   <out_dir>/tree/...      every path as the receiver holds it at the end (the last
 //                           upload of a path wins): serve it, and a player plays it
 //
-//   ./build-cmaf/cmaf_ingest clip.h264 build-cmaf/ingest_hls --interface hls
-//   python3 -m http.server 8000      then  web/hls.html?url=/build-cmaf/ingest_hls/tree/master.m3u8
+//   ./build/cmaf_ingest clip.h264 build/ingest_hls --interface hls
+//   python3 -m http.server 8000      then  web/hls.html?url=/build/ingest_hls/tree/master.m3u8
 //
 // What a raw file lacks, as in mp4_segment: capture times (frame i is at i / fps)
 // and a configured bitrate (one pass over the clip measures the busiest segment).

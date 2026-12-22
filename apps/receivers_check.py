@@ -6,11 +6,11 @@
 The receivers (built from source in C1.15d, rebuilt here if missing):
   livesim2 cmaf-ingest-receiver   DASH-IF Interface-1 (the DASH-IF reference)
   nagare-media ingest             DASH-IF Interface-2 (HLS, DASH)
-  ours: build-cmaf/h2_receiver     both interfaces, over HTTP/2 (C1.18c), on the host's 127.0.0.1
+  ours: build/h2_receiver     both interfaces, over HTTP/2 (C1.18c), on the host's 127.0.0.1
 
 Both listen on every interface, so they run in Docker (Colima) on a private network, and
 the pushes run from a container on that network; nothing is opened on the host. Storage is
-mounted into the git-ignored build-cmaf/receivers/check/.
+mounted into the git-ignored build/receivers/check/.
 
 What must hold:
   livesim2 — generic Interface-1 output (plain, with a gap, chunked): every upload accepted,
@@ -23,7 +23,7 @@ What must hold:
     stored track decoding to livesim2's frames.
   ours over TLS (C1.19a) — the same cases over TLS 1.3 with a client certificate (test set from
     apps/gen_test_certs.py): the same trees; without a client certificate every upload 403.
-  the recorder (C1.20b) — build-cmaf/pushav (plain C over cmaf_recorder.h, generic profile) plays the
+  the recorder (C1.20b) — build/pushav (plain C over cmaf_recorder.h, generic profile) plays the
     clip as a camera into our receiver over TLS, every interface: the stored track decodes to exactly
     the source's frames. (livesim2 and nagare speak HTTP/1.1 only; the recorder speaks HTTP/2 —
     the same library bytes reached them through curl above.)
@@ -50,7 +50,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-BUILD = REPO / "build-cmaf"
+BUILD = REPO / "build"
 RECEIVERS = BUILD / "receivers"
 CHECK = RECEIVERS / "check"
 CLIP = BUILD / "base720.h264"
@@ -172,7 +172,7 @@ def free_port():
 def main():
     for tool in ("cmaf_ingest", "matter_push_av", "h2_receiver", "h2_upload"):
         if not (BUILD / tool).exists():
-            sys.exit(f"build-cmaf/{tool} missing: build the recorder first")
+            sys.exit(f"build/{tool} missing: build the recorder first")
     if not CLIP.exists():
         sys.exit(f"{CLIP} missing (see apps/pavs_check.py for the ffmpeg line)")
     if run(["docker", "info"]).returncode:

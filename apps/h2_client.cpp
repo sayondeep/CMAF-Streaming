@@ -3,7 +3,7 @@
 // printed, like `nghttp -v`, and the header blocks decoded (HPACK). Then a
 // clean GOAWAY.
 //
-//   ./build-cmaf/h2_client 127.0.0.1 8080 [/path]     our h2_server
+//   ./build/h2_client 127.0.0.1 8080 [/path]     our h2_server
 //   nghttpd --no-tls 8081  ...  h2_client 127.0.0.1 8081   nghttp2's own server
 //
 // The request's header block comes from the HPACK encoder (C1.17): static-table

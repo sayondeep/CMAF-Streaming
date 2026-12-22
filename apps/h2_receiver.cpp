@@ -2,9 +2,9 @@
 // over HTTP/2 (h2c, prior knowledge), on 127.0.0.1 only. Test tooling: it
 // receives our uploads and answers what DASH-IF §5.3 says a receiver answers.
 //
-//   ./build-cmaf/h2_receiver [port] [--out DIR] [--point /ingest/] [--bind IP] ...  (default 8080,
+//   ./build/h2_receiver [port] [--out DIR] [--point /ingest/] [--bind IP] ...  (default 8080,
 //                            ./received, 127.0.0.1 — --bind the Mac's LAN address for a board, C1.24a)
-//   ./build-cmaf/h2_upload replay ... http://127.0.0.1:8080/ingest/cam1/
+//   ./build/h2_upload replay ... http://127.0.0.1:8080/ingest/cam1/
 //
 // The HTTP/2 handling is h2_server's (C1.16-C1.18a): every request is checked
 // (message.h), its body collected and counted against content-length. A
