@@ -135,6 +135,13 @@ plan and log are carried over into this folder when the move is complete.
     including two clips and abort-then-clip.
   - `--patched` (a throwaway copy of the server with `apps/pavs_patches/`):
     6 of 6, our HLS passes completely.
-- **Not run:** `receivers_check.py` (livesim2 and nagare in Docker; needs
-  Colima) and `player_demo.sh`.
+- `receivers_check.py` (livesim2 and nagare in Docker via Colima, and our
+  own receiver; the two receiver binaries copied from CoreRTC's
+  `build-cmaf/receivers/bin`, where C1.15d built them): 67 checks, all held.
+  Every upload accepted by livesim2 and nagare, our receiver's trees
+  byte-identical to the output, the same over TLS 1.3 with client
+  certificates (403 without one), the recorder through `pushav` decoding to
+  the source's 250 frames in all three interfaces, and our §5.3 answers to
+  the six invalid uploads.
+- **Not run:** `player_demo.sh`.
 - Desktop: 211 tests, 0 failed.
