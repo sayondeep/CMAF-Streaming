@@ -1,9 +1,9 @@
 // client_certificates.cpp — Step C1.19b: Matter's client certificate rules. See client_certificates.h.
-// Each rule cites TLS Certificate Management (spec: src/tls/TLSCertificateManagement.adoc).
+// Each rule cites TLS Certificate Management (spec: src/cmr/tls/TLSCertificateManagement.adoc).
 
 #include "client_certificates.h"
 
-#include "tls/keys.h"
+#include "cmr/tls/keys.h"
 
 namespace matter_push_av {
 
@@ -29,7 +29,7 @@ const char* tls_status_name(TlsStatus s) {
 
 ClientCertificateTable::~ClientCertificateTable() {
   if (config_.persistent_keys) return;  // a device's keys outlive the program
-  for (const ClientCertificate& e : entries_) wr::tls::destroy_key(e.key_id);
+  for (const ClientCertificate& e : entries_) cmr::tls::destroy_key(e.key_id);
 }
 
 ClientCertificate* ClientCertificateTable::entry(uint16_t ccdid) {
@@ -61,15 +61,15 @@ TlsStatus ClientCertificateTable::client_csr(uint8_t fabric, const Bytes& nonce,
     while (entry(id) && id < 65534) id++;
     if (entry(id)) return TlsStatus::resource_exhausted;
     const uint32_t persistent = config_.persistent_keys ? config_.key_id_base | uint32_t(fabric) << 16 | id : 0;
-    const uint32_t key = wr::tls::generate_p256({persistent});
+    const uint32_t key = cmr::tls::generate_p256({persistent});
     if (!key) return TlsStatus::failure;
-    Bytes pub = wr::tls::public_key(key);
+    Bytes pub = cmr::tls::public_key(key);
     // "If a key collision is detected against any other TLS key pair or Operational credential
     // key pair: discard the new key pair" — DYNAMIC_CONSTRAINT_ERROR.
     bool collision = config_.collides_elsewhere && config_.collides_elsewhere(pub);
     for (const ClientCertificate& other : entries_) collision = collision || other.public_key == pub;
     if (collision || pub.empty()) {
-      wr::tls::destroy_key(key);
+      cmr::tls::destroy_key(key);
       return pub.empty() ? TlsStatus::failure : TlsStatus::dynamic_constraint_error;
     }
     entries_.push_back(ClientCertificate{fabric, id, key, std::move(pub), std::nullopt, {}});
@@ -80,8 +80,8 @@ TlsStatus ClientCertificateTable::client_csr(uint8_t fabric, const Bytes& nonce,
     if (!e || e->fabric != fabric) return TlsStatus::not_found;
   }
   out->ccdid = e->ccdid;
-  out->csr = wr::tls::make_csr(e->key_id, config_.csr_subject);
-  out->nonce_signature = wr::tls::sign_raw(e->key_id, nonce.data(), nonce.size());
+  out->csr = cmr::tls::make_csr(e->key_id, config_.csr_subject);
+  out->nonce_signature = cmr::tls::sign_raw(e->key_id, nonce.data(), nonce.size());
   if (out->csr.empty() || out->csr.size() > kMaxCsrBytes || out->nonce_signature.size() != 64) return TlsStatus::failure;
   return TlsStatus::success;
 }
@@ -94,16 +94,16 @@ TlsStatus ClientCertificateTable::provision(uint8_t fabric, uint16_t ccdid, cons
     if (i.size() > kMaxCertificateBytes) return TlsStatus::constraint_error;
   // Then the cluster's rules, in the spec's order.
   if (entries_.empty()) return TlsStatus::not_found;
-  const auto fp = wr::tls::fingerprint(certificate);
+  const auto fp = cmr::tls::fingerprint(certificate);
   for (const ClientCertificate& e : entries_)
-    if (e.fabric == fabric && e.certificate && wr::tls::fingerprint(*e.certificate) == fp) return TlsStatus::already_exists;
+    if (e.fabric == fabric && e.certificate && cmr::tls::fingerprint(*e.certificate) == fp) return TlsStatus::already_exists;
   ClientCertificate* e = entry(ccdid);
   if (!e || e->fabric != fabric) return TlsStatus::not_found;
   // "Any invalid TLS Certificate": each must be a readable X.509 v3 DER certificate.
-  if (!wr::tls::is_certificate(certificate)) return TlsStatus::dynamic_constraint_error;
+  if (!cmr::tls::is_certificate(certificate)) return TlsStatus::dynamic_constraint_error;
   for (const Bytes& i : intermediates)
-    if (!wr::tls::is_certificate(i)) return TlsStatus::dynamic_constraint_error;
-  const Bytes key = wr::tls::certificate_key(certificate);  // empty: not a P-256 key, so not ours either
+    if (!cmr::tls::is_certificate(i)) return TlsStatus::dynamic_constraint_error;
+  const Bytes key = cmr::tls::certificate_key(certificate);  // empty: not a P-256 key, so not ours either
   // "The public key of the passed in ClientCertificate does not correspond to the private key."
   if (key != e->public_key) return TlsStatus::dynamic_constraint_error;
   e->certificate = certificate;
@@ -114,17 +114,17 @@ TlsStatus ClientCertificateTable::provision(uint8_t fabric, uint16_t ccdid, cons
 TlsStatus ClientCertificateTable::remove(uint8_t fabric, uint16_t ccdid) {
   for (auto it = entries_.begin(); it != entries_.end(); ++it)
     if (it->ccdid == ccdid && it->fabric == fabric) {
-      wr::tls::destroy_key(it->key_id);  // the key goes with its entry, persistent ones from storage too
+      cmr::tls::destroy_key(it->key_id);  // the key goes with its entry, persistent ones from storage too
       entries_.erase(it);
       return TlsStatus::success;
     }
   return TlsStatus::not_found;
 }
 
-std::optional<wr::tls::Identity> ClientCertificateTable::identity(uint8_t fabric, uint16_t ccdid) const {
+std::optional<cmr::tls::Identity> ClientCertificateTable::identity(uint8_t fabric, uint16_t ccdid) const {
   const ClientCertificate* e = find(fabric, ccdid);
   if (!e || !e->certificate) return std::nullopt;
-  wr::tls::Identity id;
+  cmr::tls::Identity id;
   id.certificate = *e->certificate;
   id.intermediates = e->intermediates;
   id.key.psa_key_id = e->key_id;

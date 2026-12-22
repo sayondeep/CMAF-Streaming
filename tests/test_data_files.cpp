@@ -5,7 +5,7 @@
 #include "test_data.h"
 
 std::string test_data(const char* name) {
-  std::string path = std::string(WR_TEST_DATA) + "/" + name, out;
+  std::string path = std::string(CMR_TEST_DATA) + "/" + name, out;
   std::FILE* f = std::fopen(path.c_str(), "rb");
   if (!f) return out;
   char buf[4096];

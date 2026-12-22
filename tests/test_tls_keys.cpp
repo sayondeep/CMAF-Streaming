@@ -1,4 +1,4 @@
-// Step C1.19b — a device's own TLS key (src/tls/keys.h): made in PSA, never
+// Step C1.19b — a device's own TLS key (src/cmr/tls/keys.h): made in PSA, never
 // exported; its signing request and nonce signature checked as a controller
 // would; a certificate issued for it (by a small test CA here) carrying a TLS
 // handshake with the key still inside PSA.
@@ -16,19 +16,19 @@
 #include <unistd.h>
 #endif
 
-#include "core/bytes.h"
+#include "cmr/core/bytes.h"
 #include "mbedtls/asn1.h"
 #include "mbedtls/pk.h"
 #include "mbedtls/x509_crt.h"
 #include "mbedtls/x509_csr.h"
 #include "psa/crypto.h"
 #include "test.h"
-#include "tls/keys.h"
-#include "tls/session.h"
+#include "cmr/tls/keys.h"
+#include "cmr/tls/session.h"
 #include "tls_test_ca.h"
 
-using namespace wr;
-using namespace wr::tls;
+using namespace cmr;
+using namespace cmr::tls;
 
 namespace {
 
@@ -121,7 +121,7 @@ Handshake handshake(const Identity& identity) {
 
 }  // namespace
 
-namespace wr::test_ca {
+namespace cmr::test_ca {
 Bytes issue(const Bytes& csr_der, const char* subject) { return ::issue(csr_der, subject); }
 Bytes intermediate() { return DER(kEcIntermediateCert); }
 Bytes root() { return DER(kEcRootCert); }
@@ -131,7 +131,7 @@ bool handshake(const tls::Identity& identity, std::string* why) {
   if (why) *why = h.client_why;
   return h.client_ok && h.server_ok;
 }
-}  // namespace wr::test_ca
+}  // namespace cmr::test_ca
 
 TEST(tls_device_key_signing_request_and_nonce_signature) {
   auto t = std::chrono::steady_clock::now();
@@ -246,7 +246,7 @@ TEST(tls_a_persistent_key_comes_back_from_storage) {
   std::printf("    (persistent keys: desktop only here)\n");
 #else
   // PSA writes persistent keys as files in the current folder: work in a temporary one.
-  char dir[] = "/tmp/wr_psa_XXXXXX";
+  char dir[] = "/tmp/cmr_psa_XXXXXX";
   CHECK(mkdtemp(dir) != nullptr);
   char old[1024];
   CHECK(getcwd(old, sizeof old) != nullptr);

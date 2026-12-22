@@ -1,4 +1,4 @@
-// Step C1.20a — the uploader (src/upload/uploader.h): an ingest session's
+// Step C1.20a — the uploader (src/cmr/upload/uploader.h): an ingest session's
 // requests over one TLS + HTTP/2 connection to a server in memory (our own TLS
 // and HTTP/2 server pieces, with ingest::Receiver deciding). The server can
 // be told to answer with errors, or to lose the connection; a fake clock.
@@ -10,17 +10,17 @@
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "dash/mpd.h"
-#include "http2/connection.h"
-#include "http2/hpack.h"
-#include "http2/message.h"
-#include "ingest/ingest.h"
-#include "ingest/receiver.h"
+#include "cmr/core/bytes.h"
+#include "cmr/dash/mpd.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/hpack.h"
+#include "cmr/http2/message.h"
+#include "cmr/ingest/ingest.h"
+#include "cmr/ingest/receiver.h"
 #include "test.h"
-#include "tls/session.h"
+#include "cmr/tls/session.h"
 #include "tls_test_ca.h"
-#include "upload/uploader.h"
+#include "cmr/upload/uploader.h"
 #include "upload_test_server.h"
 
 #ifdef ESP_PLATFORM
@@ -29,9 +29,9 @@
 #include <ctime>
 #endif
 
-using namespace wr;
-using namespace wr::upload;
-using wr::test_server::Server;
+using namespace cmr;
+using namespace cmr::upload;
+using cmr::test_server::Server;
 
 namespace {
 

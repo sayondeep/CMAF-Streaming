@@ -27,10 +27,10 @@
 #include <string>
 #include <vector>
 
-#include "mp4/box.h"
-#include "mp4/sample_table.h"
+#include "cmr/mp4/box.h"
+#include "cmr/mp4/sample_table.h"
 
-using namespace wr;
+using namespace cmr;
 
 static bool read_file(const char* path, std::vector<uint8_t>& out) {
   std::FILE* f = std::fopen(path, "rb");

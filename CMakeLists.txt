@@ -110,7 +110,7 @@ add_executable(tests
   ${CMAF_RECORDER_TEST_SOURCES}
 )
 target_link_libraries(tests cmaf_matter cmaf_test_support)
-target_compile_definitions(tests PRIVATE WR_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
+target_compile_definitions(tests PRIVATE CMR_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
 
 # Tools, one source file each (apps/<name>.cpp).
 foreach(tool

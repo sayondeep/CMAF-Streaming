@@ -5,10 +5,10 @@
 
 #include <string>
 
-#include "core/bytes.h"
-#include "tls/session.h"
+#include "cmr/core/bytes.h"
+#include "cmr/tls/session.h"
 
-namespace wr::test_ca {
+namespace cmr::test_ca {
 
 // A certificate for the key in `csr_der`, signed by the test intermediate (what a CA, or
 // push_av_server's /certs/{name}/sign, does). Empty if the CSR is unreadable.
@@ -22,4 +22,4 @@ bool handshake(const tls::Identity& identity, std::string* why = nullptr);
 Bytes root();
 tls::Identity server_identity();
 
-}  // namespace wr::test_ca
+}  // namespace cmr::test_ca

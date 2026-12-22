@@ -1,5 +1,5 @@
-// Step C1.2 — H.264 in MP4 (src/mp4/avc.h) and the classic sample tables
-// (src/mp4/sample_table.h).
+// Step C1.2 — H.264 in MP4 (src/cmr/mp4/avc.h) and the classic sample tables
+// (src/cmr/mp4/sample_table.h).
 //
 // tests/data/classic_small.mp4: the first 2 s of "Big Buck Bunny"
 // (© Blender Foundation, CC BY 3.0, peach.blender.org), re-encoded by macOS
@@ -8,14 +8,14 @@
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "mp4/avc.h"
-#include "mp4/box.h"
-#include "mp4/sample_table.h"
+#include "cmr/core/bytes.h"
+#include "cmr/mp4/avc.h"
+#include "cmr/mp4/box.h"
+#include "cmr/mp4/sample_table.h"
 #include "test.h"
 #include "test_data.h"
 
-using namespace wr;
+using namespace cmr;
 
 // ---------------------------------------------------------------------------
 // Building boxes by hand, for files the tests control byte by byte.

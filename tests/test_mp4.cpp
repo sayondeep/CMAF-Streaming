@@ -1,14 +1,14 @@
-// Step C1.1 — MP4 box reader (src/mp4/box.h).
+// Step C1.1 — MP4 box reader (src/cmr/mp4/box.h).
 
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "mp4/box.h"
+#include "cmr/core/bytes.h"
+#include "cmr/mp4/box.h"
 #include "test.h"
 #include "test_data.h"
 
-using namespace wr;
+using namespace cmr;
 
 // Walk `hex` and return the tree as text: one "type@offset+size" per box,
 // children in parentheses.   "moov@0+16(free@8+8)"

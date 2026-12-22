@@ -1,18 +1,18 @@
-// Step C1.18a — HTTP/2 streams and flow control (src/http2/connection.h) and
-// well-formed messages (src/http2/message.h). A server Connection is driven
+// Step C1.18a — HTTP/2 streams and flow control (src/cmr/http2/connection.h) and
+// well-formed messages (src/cmr/http2/message.h). A server Connection is driven
 // with hand-made client frames; what it writes back is read frame by frame.
 
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "http2/connection.h"
-#include "http2/frame.h"
-#include "http2/message.h"
+#include "cmr/core/bytes.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/frame.h"
+#include "cmr/http2/message.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::http2;
+using namespace cmr;
+using namespace cmr::http2;
 
 namespace {
 

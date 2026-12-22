@@ -49,13 +49,13 @@
 
 #include <sys/stat.h>
 
-#include "dash/mpd_writer.h"
-#include "hls/playlist_writer.h"
-#include "mp4/avc.h"
-#include "mp4/init_segment.h"
-#include "mp4/segmenter.h"
+#include "cmr/dash/mpd_writer.h"
+#include "cmr/hls/playlist_writer.h"
+#include "cmr/mp4/avc.h"
+#include "cmr/mp4/init_segment.h"
+#include "cmr/mp4/segmenter.h"
 
-using namespace wr;
+using namespace cmr;
 
 namespace {
 

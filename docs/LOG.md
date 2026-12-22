@@ -66,3 +66,27 @@ plan and log are carried over into this folder when the move is complete.
   16 sockets, a 32 KB main task stack, a 4 MB app partition.
 - **Result** on the P4 of the P4+C5 core board, ESP-IDF v6.0.3: **211 tests,
   0 failed**, the main task's stack never below 7 KB free. Binary 1.6 MB.
+
+## M4 — Its own names: `src/cmr/` and `namespace cmr`
+
+- **Why:** the recorder and CoreRTC each keep a copy of the same base files
+  (`core`, `platform`, `crypto`, `h264`). With the same namespace (`wr::`)
+  and the same include paths (`"core/loop.h"`), a program that links both
+  gets two `wr::EventLoop`s: a duplicate symbol at best, at worst the linker
+  silently takes one and code compiled against the other runs on it (C++'s
+  one-definition rule). The fix is that the two copies stop having the same
+  names.
+- **Include paths:** every header moved under `src/cmr/`, and the include
+  folder stays `src`, so an include names its project: `#include
+  "cmr/recorder/recorder.h"`. `"core/loop.h"` would find whichever project's
+  folder came first on the include path.
+- **Namespace:** `wr::` → `cmr::`, the macros `WR_TLS_CAN_ISSUE_TICKETS` and
+  `WR_TEST_DATA` → `CMR_…`. The C interface already had its own prefix
+  (`cmr_…`). Kept as they were: the subjects of the test certificates
+  (`O=wr test`), which are inside the generated `tests/tls_test_certs.inc`.
+- **Checked from the symbols:** outside `cmr::` the library defines only
+  the C interface and the C library's inline character functions.
+  `apps/link_check.sh` now asks for no `wr::` at all in `pushav` (before: a
+  list of WebRTC namespaces) and no `chip::`.
+- **Result:** desktop 211 tests, 0 failed, no warnings; P4 (P4+C5 core
+  board, ESP-IDF v6.0.3) 211 tests, 0 failed.

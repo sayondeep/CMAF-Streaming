@@ -1,7 +1,7 @@
 // client_certificates.h — Step C1.19b: Matter's TLS Certificate Management rules
 // for client certificates (ClientCSR, ProvisionClientCertificate,
 // RemoveClientCertificate), on top of the library's generic key functions
-// (src/tls/keys.h). Plain C++ with Matter's status names; the Matter SDK wires
+// (src/cmr/tls/keys.h). Plain C++ with Matter's status names; the Matter SDK wires
 // the cluster to it in C1.25.
 //
 //   ClientCSR(nonce, CCDID null)  → a new P-256 key (in PSA) and a new CCDID;
@@ -24,12 +24,12 @@
 #include <optional>
 #include <vector>
 
-#include "core/bytes.h"
-#include "tls/session.h"
+#include "cmr/core/bytes.h"
+#include "cmr/tls/session.h"
 
 namespace matter_push_av {
 
-using wr::Bytes;
+using cmr::Bytes;
 
 // The statuses the spec's rules end in (Interaction Model status codes).
 enum class TlsStatus { success, constraint_error, resource_exhausted, not_found, dynamic_constraint_error, already_exists, failure };
@@ -71,7 +71,7 @@ class ClientCertificateTable {
   const ClientCertificate* find(uint8_t fabric, uint16_t ccdid) const;
   size_t count(uint8_t fabric) const;
   // For a TLS endpoint: certificate, intermediates and the PSA key — none until provisioned.
-  std::optional<wr::tls::Identity> identity(uint8_t fabric, uint16_t ccdid) const;
+  std::optional<cmr::tls::Identity> identity(uint8_t fabric, uint16_t ccdid) const;
 
  private:
   ClientCertificate* entry(uint16_t ccdid);

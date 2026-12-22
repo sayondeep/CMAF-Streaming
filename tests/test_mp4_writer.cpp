@@ -1,21 +1,21 @@
-// Step C1.8 — writing: the box writer (src/mp4/box_writer.h) and the init
-// segment (src/mp4/init_segment.h). Everything written is read back with the
+// Step C1.8 — writing: the box writer (src/cmr/mp4/box_writer.h) and the init
+// segment (src/cmr/mp4/init_segment.h). Everything written is read back with the
 // readers of C1.1–C1.5.
 
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "mp4/box.h"
-#include "mp4/box_writer.h"
-#include "mp4/cmaf.h"
-#include "mp4/init_segment.h"
-#include "mp4/sample_table.h"
+#include "cmr/core/bytes.h"
+#include "cmr/mp4/box.h"
+#include "cmr/mp4/box_writer.h"
+#include "cmr/mp4/cmaf.h"
+#include "cmr/mp4/init_segment.h"
+#include "cmr/mp4/sample_table.h"
 #include "test.h"
 #include "test_data.h"
 
-using namespace wr;
-using namespace wr::mp4;
+using namespace cmr;
+using namespace cmr::mp4;
 
 TEST(mp4_box_writer_patches_sizes_when_boxes_close) {
   Bytes out;
@@ -284,7 +284,7 @@ TEST(mp4_our_init_segment_fits_chromes_fragments) {
 // ---------------------------------------------------------------------------
 // Step C1.9 — from the encoder's frames to moof + mdat
 // ---------------------------------------------------------------------------
-#include "mp4/fragment_writer.h"
+#include "cmr/mp4/fragment_writer.h"
 
 TEST(mp4_annex_b_is_cut_at_start_codes) {
   // junk, then: 4-byte start code + SPS, 3-byte start code + PPS, 4-byte + IDR, padding zeros

@@ -1,4 +1,4 @@
-// Step C1.18b — the HTTP/2 upload client (src/http2/client.h) against a server
+// Step C1.18b — the HTTP/2 upload client (src/cmr/http2/client.h) against a server
 // Connection in memory: responses, backpressure, the server's stream limit,
 // cancel, GOAWAY, malformed answers.
 
@@ -6,14 +6,14 @@
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "http2/client.h"
-#include "http2/connection.h"
-#include "http2/hpack.h"
+#include "cmr/core/bytes.h"
+#include "cmr/http2/client.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/hpack.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::http2;
+using namespace cmr;
+using namespace cmr::http2;
 
 namespace {
 

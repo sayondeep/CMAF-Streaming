@@ -1,4 +1,4 @@
-// Step C1.16 — HTTP/2 framing (src/http2): frames byte for byte, two
+// Step C1.16 — HTTP/2 framing (src/cmr/http2): frames byte for byte, two
 // connections talking to each other in memory, and every connection rule that
 // ends in a GOAWAY.
 
@@ -6,13 +6,13 @@
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "http2/connection.h"
-#include "http2/frame.h"
+#include "cmr/core/bytes.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/frame.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::http2;
+using namespace cmr;
+using namespace cmr::http2;
 
 namespace {
 

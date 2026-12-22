@@ -1,21 +1,21 @@
-// Step C1.15c2 — filler pictures (src/mp4/filler.h). Every picture is read
-// back with Track A's slice-header parser (src/h264), and its macroblocks bit
+// Step C1.15c2 — filler pictures (src/cmr/mp4/filler.h). Every picture is read
+// back with Track A's slice-header parser (src/cmr/h264), and its macroblocks bit
 // by bit: a decoder must find exactly what the comments in filler.h promise.
 
 #include <cstdio>
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "h264/bits.h"
-#include "h264/nal.h"
-#include "h264/pcm_encoder.h"
-#include "h264/slice.h"
-#include "mp4/filler.h"
+#include "cmr/core/bytes.h"
+#include "cmr/h264/bits.h"
+#include "cmr/h264/nal.h"
+#include "cmr/h264/pcm_encoder.h"
+#include "cmr/h264/slice.h"
+#include "cmr/mp4/filler.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::mp4;
+using namespace cmr;
+using namespace cmr::mp4;
 
 namespace {
 

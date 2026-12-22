@@ -1,4 +1,4 @@
-// Steps C1.20b, C1.22 — the recorder (src/recorder/recorder.h) over a real socket on
+// Steps C1.20b, C1.22 — the recorder (src/cmr/recorder/recorder.h) over a real socket on
 // 127.0.0.1 to a receiving entity in memory (upload_test_server.h): frames in
 // as an encoder makes them (Annex B), uploads out; a second thread pushing; the
 // queue limit; Matter's profile; a settings error.
@@ -11,19 +11,19 @@
 #include <vector>
 
 #include "../examples/matter_push_av/matter_profile.h"
-#include "core/bytes.h"
-#include "core/loop.h"
-#include "core/tcp.h"
-#include "dash/mpd.h"
-#include "platform/platform.h"
-#include "recorder/recorder.h"
-#include "recorder/recorder_control.h"
+#include "cmr/core/bytes.h"
+#include "cmr/core/loop.h"
+#include "cmr/core/tcp.h"
+#include "cmr/dash/mpd.h"
+#include "cmr/platform/platform.h"
+#include "cmr/recorder/recorder.h"
+#include "cmr/recorder/recorder_control.h"
 #include "test.h"
 #include "upload_test_server.h"
 
-using namespace wr;
-using namespace wr::recorder;
-using wr::test_server::Server;
+using namespace cmr;
+using namespace cmr::recorder;
+using cmr::test_server::Server;
 
 namespace {
 

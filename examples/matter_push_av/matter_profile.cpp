@@ -8,13 +8,13 @@ namespace matter_push_av {
 
 namespace {
 
-class TransportProducer : public wr::ingest::Producer {
+class TransportProducer : public cmr::ingest::Producer {
  public:
   struct Numbers {
     uint64_t next = 1;
     std::function<void(uint64_t)> on_next;
   };
-  TransportProducer(const TransportConfig& c, wr::ingest::UploadSink& sink, std::shared_ptr<Numbers> numbers)
+  TransportProducer(const TransportConfig& c, cmr::ingest::UploadSink& sink, std::shared_ptr<Numbers> numbers)
       : transport_(c, sink), reference_(c.reference_server), numbers_(std::move(numbers)) {}
   bool start(uint64_t t, int64_t utc, std::string* error) override { return transport_.start(t, utc, error); }
   bool push(size_t track, const uint8_t* s, size_t n, uint64_t t, bool key, int64_t utc, std::string* error,
@@ -42,8 +42,8 @@ class TransportProducer : public wr::ingest::Producer {
   // segment after the track's segments started and a segment number it has seen — for it alone
   // (reference_server), neither resend. Resending what a lost connection or a 5xx cut short
   // stays allowed either way.
-  wr::ingest::UploadRules upload_rules() const override {
-    return reference_? wr::ingest::UploadRules{false, false} : wr::ingest::UploadRules{};
+  cmr::ingest::UploadRules upload_rules() const override {
+    return reference_? cmr::ingest::UploadRules{false, false} : cmr::ingest::UploadRules{};
   }
 
  private:
@@ -54,13 +54,13 @@ class TransportProducer : public wr::ingest::Producer {
 
 }  // namespace
 
-wr::ingest::ProducerFactory producer_factory(const TransportConfig& base, std::function<void(uint64_t)> on_next_session,
+cmr::ingest::ProducerFactory producer_factory(const TransportConfig& base, std::function<void(uint64_t)> on_next_session,
                                              std::function<uint64_t()> session_for_clip) {
   auto numbers = std::make_shared<TransportProducer::Numbers>();
   numbers->next = base.session_number;
   numbers->on_next = std::move(on_next_session);
-  return [base, numbers, session_for_clip](const std::vector<wr::ingest::TrackConfig>& tracks, wr::ingest::UploadSink& sink,
-                                           uint64_t, std::string* error) -> std::unique_ptr<wr::ingest::Producer> {
+  return [base, numbers, session_for_clip](const std::vector<cmr::ingest::TrackConfig>& tracks, cmr::ingest::UploadSink& sink,
+                                           uint64_t, std::string* error) -> std::unique_ptr<cmr::ingest::Producer> {
     TransportConfig c = base;
     if (session_for_clip) numbers->next = session_for_clip();
     c.session_number = numbers->next;
@@ -81,7 +81,7 @@ extern "C" const void* cmr_matter_profile(int interface, uint32_t segment_ms, ui
   c.options.segment_duration_ms = uint16_t(segment_ms ? segment_ms : 4000);
   c.options.chunk_duration_ms = uint16_t(chunk_ms);
   c.reference_server = reference_server != 0;
-  return new wr::ingest::ProducerFactory(matter_push_av::producer_factory(c));
+  return new cmr::ingest::ProducerFactory(matter_push_av::producer_factory(c));
 }
 
-extern "C" void cmr_matter_profile_free(const void* profile) { delete static_cast<const wr::ingest::ProducerFactory*>(profile); }
+extern "C" void cmr_matter_profile_free(const void* profile) { delete static_cast<const cmr::ingest::ProducerFactory*>(profile); }

@@ -7,12 +7,12 @@
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "mp4/box.h"
-#include "mp4/fragment.h"
+#include "cmr/core/bytes.h"
+#include "cmr/mp4/box.h"
+#include "cmr/mp4/fragment.h"
 
-using namespace wr;
-using namespace wr::mp4;
+using namespace cmr;
+using namespace cmr::mp4;
 
 // ---------------------------------------------------------------------------
 // Building boxes by hand.

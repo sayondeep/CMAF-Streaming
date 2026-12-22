@@ -21,14 +21,14 @@
 #include <memory>
 #include <string>
 
-#include "core/loop.h"
-#include "core/tcp.h"
-#include "http2/connection.h"
-#include "http2/hpack.h"
-#include "http2/message.h"
+#include "cmr/core/loop.h"
+#include "cmr/core/tcp.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/hpack.h"
+#include "cmr/http2/message.h"
 
-using namespace wr;
-using namespace wr::http2;
+using namespace cmr;
+using namespace cmr::http2;
 
 namespace {
 
@@ -99,11 +99,11 @@ int main(int argc, char** argv) {
       auto respond = [cp](uint32_t stream) {
         const Request& r = cp->requests[stream];
         Bytes block;
-        hpack::Encoder().encode({{":status", "200"}, {"content-type", "text/plain"}, {"server", "wr-http2"}}, block);
+        hpack::Encoder().encode({{":status", "200"}, {"content-type", "text/plain"}, {"server", "cmr-http2"}}, block);
         if (r.info.method == "HEAD") {  // a HEAD response has no body
           cp->h2->send_headers(stream, block, true);
         } else {
-          const std::string body = "hello from wr::http2, stream " + std::to_string(stream) + ", " +
+          const std::string body = "hello from cmr::http2, stream " + std::to_string(stream) + ", " +
                                    std::to_string(r.received) + " body bytes received\n";
           cp->h2->send_headers(stream, block, false);
           cp->h2->send_data(stream, reinterpret_cast<const uint8_t*>(body.data()), body.size(), true);

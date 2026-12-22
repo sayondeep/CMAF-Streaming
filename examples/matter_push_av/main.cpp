@@ -29,7 +29,7 @@
 #include "../../apps/ingest_tool.h"
 #include "matter_push_av.h"
 
-using namespace wr;
+using namespace cmr;
 using namespace matter_push_av;
 
 namespace {

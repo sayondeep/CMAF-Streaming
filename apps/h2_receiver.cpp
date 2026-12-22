@@ -8,7 +8,7 @@
 //
 // The HTTP/2 handling is h2_server's (C1.16-C1.18a): every request is checked
 // (message.h), its body collected and counted against content-length. A
-// complete request goes to ingest::Receiver (src/ingest/receiver.h), which
+// complete request goes to ingest::Receiver (src/cmr/ingest/receiver.h), which
 // decides; this program does what it says — writes the body under DIR at the
 // request's path, or removes a file — and answers its status, with the reason
 // as a one-line text body. One line per request is printed:
@@ -41,17 +41,17 @@
 #include <memory>
 #include <string>
 
-#include "core/loop.h"
-#include "core/tcp.h"
-#include "http2/connection.h"
-#include "http2/hpack.h"
-#include "http2/message.h"
-#include "ingest/receiver.h"
-#include "tls/session.h"
+#include "cmr/core/loop.h"
+#include "cmr/core/tcp.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/hpack.h"
+#include "cmr/http2/message.h"
+#include "cmr/ingest/receiver.h"
+#include "cmr/tls/session.h"
 #include "tls_tool.h"
 
-using namespace wr;
-using namespace wr::http2;
+using namespace cmr;
+using namespace cmr::http2;
 
 namespace {
 
@@ -182,7 +182,7 @@ int main(int argc, char** argv) {
         for (; problems_seen < receiver.problems().size(); problems_seen++)
           std::printf("problem: %s\n", receiver.problems()[problems_seen].c_str());
         Bytes block;
-        hpack::Encoder().encode({{":status", std::to_string(v.status)}, {"content-type", "text/plain"}, {"server", "wr-ingest"}}, block);
+        hpack::Encoder().encode({{":status", std::to_string(v.status)}, {"content-type", "text/plain"}, {"server", "cmr-ingest"}}, block);
         const std::string text = v.reason + "\n";
         cp->h2->send_headers(stream, block, false);
         cp->h2->send_data(stream, reinterpret_cast<const uint8_t*>(text.data()), text.size(), true);

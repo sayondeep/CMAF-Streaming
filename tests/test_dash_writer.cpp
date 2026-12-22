@@ -1,22 +1,22 @@
-// Step C1.12 — writing DASH manifests (src/dash/mpd_writer.h). Everything
+// Step C1.12 — writing DASH manifests (src/cmr/dash/mpd_writer.h). Everything
 // written is read back with the C1.7 reader, which computes the segment list
 // a player would compute.
 
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "dash/mpd.h"
-#include "dash/mpd_writer.h"
-#include "hls/playlist.h"
-#include "hls/playlist_writer.h"
-#include "mp4/sample_table.h"
-#include "mp4/segmenter.h"
+#include "cmr/core/bytes.h"
+#include "cmr/dash/mpd.h"
+#include "cmr/dash/mpd_writer.h"
+#include "cmr/hls/playlist.h"
+#include "cmr/hls/playlist_writer.h"
+#include "cmr/mp4/sample_table.h"
+#include "cmr/mp4/segmenter.h"
 #include "test.h"
 #include "test_data.h"
 
-using namespace wr;
-using namespace wr::dash;
+using namespace cmr;
+using namespace cmr::dash;
 
 TEST(dash_wall_clock_times_are_written_in_utc_without_a_time_library) {
   CHECK_EQ(format_date_time(0), "1970-01-01T00:00:00.000Z");

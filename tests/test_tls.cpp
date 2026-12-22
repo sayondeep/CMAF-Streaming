@@ -1,4 +1,4 @@
-// Step C1.19a — TLS sessions (src/tls/session.h), a client and a server in
+// Step C1.19a — TLS sessions (src/cmr/tls/session.h), a client and a server in
 // memory: TLS 1.3 with mutual certificates and ALPN, every way a handshake must
 // fail and how it says so, and HTTP/2 over it.
 
@@ -8,14 +8,14 @@
 #include <ctime>
 #include <string>
 
-#include "core/base64.h"
-#include "core/bytes.h"
-#include "crypto/sha256.h"
-#include "http2/client.h"
-#include "http2/connection.h"
-#include "http2/hpack.h"
+#include "cmr/core/base64.h"
+#include "cmr/core/bytes.h"
+#include "cmr/crypto/sha256.h"
+#include "cmr/http2/client.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/hpack.h"
 #include "test.h"
-#include "tls/session.h"
+#include "cmr/tls/session.h"
 #include "mbedtls/x509.h"
 
 #include <chrono>
@@ -26,8 +26,8 @@
 #include "esp_heap_caps.h"
 #endif
 
-using namespace wr;
-using namespace wr::tls;
+using namespace cmr;
+using namespace cmr::tls;
 
 namespace {
 
@@ -376,7 +376,7 @@ TEST(tls_describes_certificate_problems_and_reads_pem) {
 // HTTP/2 over TLS: our upload client and a server connection, each over a session —
 // neither layer knows the other is there.
 TEST(tls_carries_http2_unchanged) {
-  using namespace wr::http2;
+  using namespace cmr::http2;
   Pair p(client_config(), server_config());
   std::string log;
   hpack::Decoder decoder;

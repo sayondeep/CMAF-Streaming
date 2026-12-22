@@ -10,15 +10,15 @@
 //   FAIL  a CMAF rule is broken (where, and the values)
 //   note  legal, worth knowing
 //
-// Exit code 1 if any rule fails. The rules are explained in src/mp4/cmaf.h.
+// Exit code 1 if any rule fails. The rules are explained in src/cmr/mp4/cmaf.h.
 
 #include <cstdio>
 #include <string>
 #include <vector>
 
-#include "mp4/cmaf.h"
+#include "cmr/mp4/cmaf.h"
 
-using namespace wr;
+using namespace cmr;
 
 int main(int argc, char** argv) {
   if (argc < 2) {

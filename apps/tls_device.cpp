@@ -20,10 +20,10 @@
 #include <fstream>
 #include <string>
 
-#include "core/base64.h"
-#include "tls/keys.h"
+#include "cmr/core/base64.h"
+#include "cmr/tls/keys.h"
 
-using namespace wr;
+using namespace cmr;
 
 namespace {
 

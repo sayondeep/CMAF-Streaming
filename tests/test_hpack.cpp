@@ -1,4 +1,4 @@
-// Step C1.17 — HPACK (src/http2/hpack.h). The expected bytes, headers and
+// Step C1.17 — HPACK (src/cmr/http2/hpack.h). The expected bytes, headers and
 // tables are RFC 7541's own Appendix C, extracted from the RFC text by
 // apps/gen_hpack_tables.py (tests/hpack_rfc7541_examples.inc) — nothing typed.
 
@@ -6,12 +6,12 @@
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "http2/hpack.h"
+#include "cmr/core/bytes.h"
+#include "cmr/http2/hpack.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::http2;
+using namespace cmr;
+using namespace cmr::http2;
 using hpack::Header;
 using hpack::HeaderList;
 

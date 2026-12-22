@@ -1,5 +1,5 @@
 /* pushav — Step C1.20b: record an .h264 file to a publishing point, in plain C,
- * through the recorder's C interface (src/recorder/cmaf_recorder.h) only.
+ * through the recorder's C interface (src/cmr/recorder/cmaf_recorder.h) only.
  *
  *   ./build-cmaf/pushav <in.h264> <url> [--interface cmaf|dash|hls] [--segment-ms N] [--chunk-ms N]
  *                       [--fps F] [--seconds S] [--speed X] [--ca root.pem] [--cert chain.pem]
@@ -32,7 +32,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "recorder/cmaf_recorder.h"
+#include "cmr/recorder/cmaf_recorder.h"
 
 /* From the Matter adapter (examples/matter_push_av/matter_profile.h) — C linkage. */
 const void* cmr_matter_profile(int interface, uint32_t segment_ms, uint32_t chunk_ms, int reference_server);

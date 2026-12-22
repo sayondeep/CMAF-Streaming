@@ -1,18 +1,18 @@
-// Step C1.11 — writing HLS playlists (src/hls/playlist_writer.h). Everything
+// Step C1.11 — writing HLS playlists (src/cmr/hls/playlist_writer.h). Everything
 // written is read back with the C1.6 reader, and checked against the rules of
 // Matter's "HLS Upload Deviations".
 
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "hls/playlist.h"
-#include "hls/playlist_writer.h"
-#include "mp4/segmenter.h"
+#include "cmr/core/bytes.h"
+#include "cmr/hls/playlist.h"
+#include "cmr/hls/playlist_writer.h"
+#include "cmr/mp4/segmenter.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::hls;
+using namespace cmr;
+using namespace cmr::hls;
 
 TEST(hls_durations_are_written_from_ticks_without_floating_point) {
   CHECK_EQ(format_duration(360000, 90000), "4.00000");  // the spec's example: X-EXTINF-duration: 4.00000

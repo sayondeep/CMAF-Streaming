@@ -11,9 +11,9 @@
 #include <cstdio>
 #include <string>
 
-#include "hls/playlist.h"
+#include "cmr/hls/playlist.h"
 
-using namespace wr;
+using namespace cmr;
 
 int main(int argc, char** argv) {
   if (argc != 2) {

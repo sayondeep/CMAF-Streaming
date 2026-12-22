@@ -9,10 +9,10 @@
 #include <vector>
 
 #include "../examples/matter_push_av/matter_push_av.h"
-#include "core/bytes.h"
+#include "cmr/core/bytes.h"
 #include "test.h"
 
-using namespace wr;
+using namespace cmr;
 using namespace matter_push_av;
 
 namespace {

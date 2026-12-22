@@ -31,11 +31,11 @@
 #include <string>
 #include <vector>
 
-#include "mp4/avc.h"
-#include "mp4/fragment_writer.h"
-#include "mp4/init_segment.h"
+#include "cmr/mp4/avc.h"
+#include "cmr/mp4/fragment_writer.h"
+#include "cmr/mp4/init_segment.h"
 
-using namespace wr;
+using namespace cmr;
 
 int main(int argc, char** argv) {
   double fps = 0;  // 0: from the SPS

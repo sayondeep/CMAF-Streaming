@@ -15,9 +15,9 @@
 #include <string>
 #include <vector>
 
-#include "mp4/box.h"
+#include "cmr/mp4/box.h"
 
-using namespace wr;
+using namespace cmr;
 
 // The whole file in memory. Fine for a learning tool; the camera will never
 // read MP4, it only writes it, piece by piece.

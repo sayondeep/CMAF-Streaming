@@ -1,14 +1,14 @@
-// Step C1.6 — HLS playlists (src/hls/playlist.h). The playlists here are
+// Step C1.6 — HLS playlists (src/cmr/hls/playlist.h). The playlists here are
 // written by hand, in the shape of a real fMP4 stream (Apple's "bipbop
 // advanced" example: one file per version, segments addressed by byte range).
 
 #include <string>
 
-#include "hls/playlist.h"
+#include "cmr/hls/playlist.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::hls;
+using namespace cmr;
+using namespace cmr::hls;
 
 TEST(hls_attribute_list_keeps_commas_inside_quotes) {
   auto a = parse_attributes("BANDWIDTH=541052,CODECS=\"avc1.640015,mp4a.40.2\",RESOLUTION=480x270,AUDIO=\"aud1\"");

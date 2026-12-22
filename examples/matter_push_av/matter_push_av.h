@@ -1,5 +1,5 @@
 // matter_push_av.h — Step C1.15e: Matter's Push AV Stream Transport as SETTINGS
-// on the generic DASH-IF ingest library (src/ingest). Nothing here is in the
+// on the generic DASH-IF ingest library (src/cmr/ingest). Nothing here is in the
 // library, and nothing of the library knows Matter.
 //
 // Spec: connectedhomeip-spec src/app_clusters/PushAVStreamTransport.adoc, "CMAF
@@ -38,7 +38,7 @@
 #include <string>
 #include <vector>
 
-#include "ingest/ingest.h"
+#include "cmr/ingest/ingest.h"
 
 namespace matter_push_av {
 
@@ -56,7 +56,7 @@ struct ContainerOptions {
 struct VideoStream {
   std::string name = "video";  // VideoStreamName: the track name, 1-16 characters
   // Parameter sets, bandwidth, frame rate, keyframe interval. Its `id` is set from `name`.
-  wr::ingest::TrackConfig track;
+  cmr::ingest::TrackConfig track;
 };
 
 struct TransportConfig {
@@ -103,12 +103,12 @@ constexpr uint32_t kLastSegment = 9999;   // S:95 (uint16, "will likely never ex
 
 // Matter's names and manifest rules for session `session_number`, as settings
 // of the generic library. (The HLS header is added by Transport; see on_segment.)
-wr::ingest::IngestConfig ingest_config(const ContainerOptions& options, uint64_t session_number);
+cmr::ingest::IngestConfig ingest_config(const ContainerOptions& options, uint64_t session_number);
 
 // One Push AV transport: a sequence of sessions, each an IngestSession.
 class Transport {
  public:
-  Transport(TransportConfig config, wr::ingest::UploadSink& sink);
+  Transport(TransportConfig config, cmr::ingest::UploadSink& sink);
   ~Transport();
 
   // False (and why) for options Matter does not allow, or that this cannot do yet.
@@ -160,8 +160,8 @@ class Transport {
   bool close_session(uint64_t end_time, int64_t utc_ms, std::string* error);
 
   TransportConfig config_;
-  wr::ingest::UploadSink& sink_;
-  std::unique_ptr<wr::ingest::IngestSession> session_;
+  cmr::ingest::UploadSink& sink_;
+  std::unique_ptr<cmr::ingest::IngestSession> session_;
   uint64_t session_number_ = 0;
   int64_t session_started_ms_ = 0;
   uint64_t sessions_ = 0;

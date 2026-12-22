@@ -42,17 +42,17 @@
 #include <string>
 #include <vector>
 
-#include "core/loop.h"
-#include "core/socket.h"
-#include "core/tcp.h"
-#include "http2/client.h"
-#include "ingest/ingest.h"
+#include "cmr/core/loop.h"
+#include "cmr/core/socket.h"
+#include "cmr/core/tcp.h"
+#include "cmr/http2/client.h"
+#include "cmr/ingest/ingest.h"
 #include "ingest_tool.h"
-#include "tls/keys.h"
+#include "cmr/tls/keys.h"
 #include "tls_tool.h"
 
-using namespace wr;
-using namespace wr::http2;
+using namespace cmr;
+using namespace cmr::http2;
 
 namespace {
 

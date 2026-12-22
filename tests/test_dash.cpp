@@ -1,16 +1,16 @@
-// Step C1.7 — DASH manifests: the small XML reader (src/dash/xml.h) and the
-// MPD with its segment templates (src/dash/mpd.h). The manifests are written
+// Step C1.7 — DASH manifests: the small XML reader (src/cmr/dash/xml.h) and the
+// MPD with its segment templates (src/cmr/dash/mpd.h). The manifests are written
 // by hand, in the shape of a public stream (Akamai's Big Buck Bunny: fixed
 // segment duration) and of a Push AV recording (SegmentTimeline).
 
 #include <string>
 
-#include "dash/mpd.h"
-#include "dash/xml.h"
+#include "cmr/dash/mpd.h"
+#include "cmr/dash/xml.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::dash;
+using namespace cmr;
+using namespace cmr::dash;
 
 // ---------------------------------------------------------------------------
 // XML

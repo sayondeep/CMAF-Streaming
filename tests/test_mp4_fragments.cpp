@@ -1,19 +1,19 @@
 // Step C1.3 — fragmented MP4: moof, mfhd, traf, tfhd, tfdt, trun, and the
-// defaults in moov/mvex/trex (src/mp4/fragment.h).
+// defaults in moov/mvex/trex (src/cmr/mp4/fragment.h).
 
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "mp4/box.h"
-#include "mp4/fragment.h"
-#include "mp4/sample_table.h"
+#include "cmr/core/bytes.h"
+#include "cmr/mp4/box.h"
+#include "cmr/mp4/fragment.h"
+#include "cmr/mp4/sample_table.h"
 #include "mp4_build.h"
 #include "test.h"
 #include "test_data.h"
 
-using namespace wr;
-using namespace wr::mp4;
+using namespace cmr;
+using namespace cmr::mp4;
 
 static std::optional<std::vector<Track>> read(const Bytes& file, std::string* error = nullptr) {
   return read_tracks(file.data(), file.size(), error);

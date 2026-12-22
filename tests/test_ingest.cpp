@@ -1,23 +1,23 @@
 // Step C1.15b — DASH-IF Live Media Ingest: what is uploaded, in which order,
-// under which name (src/ingest/ingest.h). Every test records the uploads a
+// under which name (src/cmr/ingest/ingest.h). Every test records the uploads a
 // session hands out and compares them with the rule they follow.
 
 #include <cstdio>
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "ingest/ingest.h"
-#include "mp4/box.h"
-#include "mp4/cmaf.h"
-#include "mp4/filler.h"
-#include "h264/nal.h"
-#include "h264/pcm_encoder.h"
-#include "h264/pps.h"
+#include "cmr/core/bytes.h"
+#include "cmr/ingest/ingest.h"
+#include "cmr/mp4/box.h"
+#include "cmr/mp4/cmaf.h"
+#include "cmr/mp4/filler.h"
+#include "cmr/h264/nal.h"
+#include "cmr/h264/pcm_encoder.h"
+#include "cmr/h264/pps.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::ingest;
+using namespace cmr;
+using namespace cmr::ingest;
 
 namespace {
 

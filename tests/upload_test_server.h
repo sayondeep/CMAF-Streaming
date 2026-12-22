@@ -9,15 +9,15 @@
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "http2/connection.h"
-#include "http2/hpack.h"
-#include "http2/message.h"
-#include "ingest/receiver.h"
-#include "tls/session.h"
+#include "cmr/core/bytes.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/hpack.h"
+#include "cmr/http2/message.h"
+#include "cmr/ingest/receiver.h"
+#include "cmr/tls/session.h"
 #include "tls_test_ca.h"
 
-namespace wr::test_server {
+namespace cmr::test_server {
 
 // A receiving entity in memory: TLS (optional) → HTTP/2 → ingest::Receiver → a stored tree.
 struct Server {
@@ -120,4 +120,4 @@ struct Server {
 };
 
 
-}  // namespace wr::test_server
+}  // namespace cmr::test_server

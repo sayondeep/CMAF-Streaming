@@ -16,14 +16,14 @@
 #include <cstring>
 #include <string>
 
-#include "core/loop.h"
-#include "ingest/ingest.h"
+#include "cmr/core/loop.h"
+#include "cmr/ingest/ingest.h"
 #include "ingest_tool.h"
 #include "tls_tool.h"
-#include "upload/socket_driver.h"
-#include "upload/uploader.h"
+#include "cmr/upload/socket_driver.h"
+#include "cmr/upload/uploader.h"
 
-using namespace wr;
+using namespace cmr;
 
 int main(int argc, char** argv) {
   std::setvbuf(stdout, nullptr, _IOLBF, 0);

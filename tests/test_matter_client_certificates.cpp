@@ -6,12 +6,12 @@
 #include <string>
 
 #include "../examples/matter_push_av/client_certificates.h"
-#include "core/bytes.h"
+#include "cmr/core/bytes.h"
 #include "test.h"
-#include "tls/keys.h"
+#include "cmr/tls/keys.h"
 #include "tls_test_ca.h"
 
-using namespace wr;
+using namespace cmr;
 using namespace matter_push_av;
 
 namespace {

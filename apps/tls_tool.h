@@ -8,9 +8,9 @@
 #include <sstream>
 #include <string>
 
-#include "tls/session.h"
+#include "cmr/tls/session.h"
 
-namespace wr::tool {
+namespace cmr::tool {
 
 inline std::string read_text(const std::string& path) {
   std::ifstream f(path);
@@ -50,4 +50,4 @@ inline std::string hex_fingerprint(const std::array<uint8_t, 32>& f, size_t byte
   return s + ":...";
 }
 
-}  // namespace wr::tool
+}  // namespace cmr::tool

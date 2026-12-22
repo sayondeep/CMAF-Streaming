@@ -37,10 +37,10 @@
 #include <cstdlib>
 #include <string>
 
-#include "ingest/ingest.h"
+#include "cmr/ingest/ingest.h"
 #include "ingest_tool.h"
 
-using namespace wr;
+using namespace cmr;
 
 namespace {
 

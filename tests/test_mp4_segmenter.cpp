@@ -1,22 +1,22 @@
-// Step C1.10 — segments and chunks (src/mp4/segmenter.h). The frames here are
+// Step C1.10 — segments and chunks (src/cmr/mp4/segmenter.h). The frames here are
 // made up and the clock is ours, so every boundary can be stated exactly.
 
 #include <algorithm>
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "mp4/avc.h"
-#include "mp4/box.h"
-#include "mp4/cmaf.h"
-#include "mp4/init_segment.h"
-#include "mp4/sample_table.h"
-#include "mp4/segmenter.h"
+#include "cmr/core/bytes.h"
+#include "cmr/mp4/avc.h"
+#include "cmr/mp4/box.h"
+#include "cmr/mp4/cmaf.h"
+#include "cmr/mp4/init_segment.h"
+#include "cmr/mp4/sample_table.h"
+#include "cmr/mp4/segmenter.h"
 #include "test.h"
 #include "test_data.h"
 
-using namespace wr;
-using namespace wr::mp4;
+using namespace cmr;
+using namespace cmr::mp4;
 
 namespace {
 

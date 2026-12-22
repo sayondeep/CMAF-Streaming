@@ -14,14 +14,14 @@
 #include <cstdlib>
 #include <string>
 
-#include "core/loop.h"
-#include "core/socket.h"
-#include "core/tcp.h"
-#include "http2/connection.h"
-#include "http2/hpack.h"
+#include "cmr/core/loop.h"
+#include "cmr/core/socket.h"
+#include "cmr/core/tcp.h"
+#include "cmr/http2/connection.h"
+#include "cmr/http2/hpack.h"
 
-using namespace wr;
-using namespace wr::http2;
+using namespace cmr;
+using namespace cmr::http2;
 
 namespace {
 
@@ -92,7 +92,7 @@ int main(int argc, char** argv) {
                                      {":scheme", "http"},
                                      {":path", path},
                                      {":authority", host + ":" + std::to_string(port)},
-                                     {"user-agent", "wr-http2 C1.17"}};
+                                     {"user-agent", "cmr-http2 C1.17"}};
   Bytes block;
   hpack::Encoder().encode(request, block);
   for (const auto& h : request) std::printf("     %s: %s\n", h.name.c_str(), h.value.c_str());

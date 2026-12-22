@@ -13,13 +13,19 @@ manifest details) as settings of the recorder.
 
 | Folder | What |
 |---|---|
-| `src/mp4`, `src/hls`, `src/dash` | reading and writing CMAF segments, HLS playlists, DASH manifests |
-| `src/ingest` | DASH-IF Live Media Ingest: what to upload and in which order |
-| `src/http2`, `src/tls`, `src/upload` | the upload: HTTP/2 and HPACK, TLS sessions and device keys (Mbed TLS), the uploader |
-| `src/recorder` | the recorder: frames in, uploads out. C++ (`recorder.h`) and C (`cmaf_recorder.h`) |
-| `src/core`, `src/platform`, `src/crypto`, `src/h264` | the base it stands on: byte buffers, sockets, event loop, time and threads, SHA-256, H.264 header parsing |
+| `src/cmr/mp4`, `src/cmr/hls`, `src/cmr/dash` | reading and writing CMAF segments, HLS playlists, DASH manifests |
+| `src/cmr/ingest` | DASH-IF Live Media Ingest: what to upload and in which order |
+| `src/cmr/http2`, `src/cmr/tls`, `src/cmr/upload` | the upload: HTTP/2 and HPACK, TLS sessions and device keys (Mbed TLS), the uploader |
+| `src/cmr/recorder` | the recorder: frames in, uploads out. C++ (`recorder.h`) and C (`cmaf_recorder.h`) |
+| `src/cmr/core`, `src/cmr/platform`, `src/cmr/crypto`, `src/cmr/h264` | the base it stands on: byte buffers, sockets, event loop, time and threads, SHA-256, H.264 header parsing |
 | `examples/matter_push_av` | Matter's Push AV as a profile of the recorder |
 | `tests`, `apps` | unit tests; command-line tools to read, write, upload and check |
+
+The include folder is `src`, so every include names the project
+(`#include "cmr/recorder/recorder.h"`), and all C++ code is in `namespace cmr`;
+the C interface (`cmr/recorder/cmaf_recorder.h`) uses the prefix `cmr_`. A
+program can link the recorder next to code that has its own copy of the same
+base files without a clash.
 
 ## Use it in an ESP-IDF project
 

@@ -1,17 +1,17 @@
 // Step C1.18c — the receiving side of DASH-IF Live Media Ingest
-// (src/ingest/receiver.h): our own uploads, on every interface, are taken;
+// (src/cmr/ingest/receiver.h): our own uploads, on every interface, are taken;
 // what DASH-IF §5.3 says a receiver refuses, is refused, with its status.
 
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "ingest/ingest.h"
-#include "ingest/receiver.h"
+#include "cmr/core/bytes.h"
+#include "cmr/ingest/ingest.h"
+#include "cmr/ingest/receiver.h"
 #include "test.h"
 
-using namespace wr;
-using namespace wr::ingest;
+using namespace cmr;
+using namespace cmr::ingest;
 
 namespace {
 

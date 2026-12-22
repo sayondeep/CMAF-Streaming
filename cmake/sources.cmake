@@ -10,73 +10,73 @@
 set(CMAF_RECORDER_SOURCES
   # --- the base the recorder stands on (not specific to recording) ---
   # the platform layer: time, threads, random numbers (POSIX or ESP-IDF)
-  src/platform/platform.cpp
+  src/cmr/platform/platform.cpp
   # sockets, the event loop, TCP, base64
-  src/core/socket.cpp
-  src/core/loop.cpp
-  src/core/tcp.cpp
-  src/core/base64.cpp
+  src/cmr/core/socket.cpp
+  src/cmr/core/loop.cpp
+  src/cmr/core/tcp.cpp
+  src/cmr/core/base64.cpp
   # the crypto library's start-up (PSA), SHA-256
-  src/crypto/psa_init.cpp
-  src/crypto/sha256.cpp
+  src/cmr/crypto/psa_init.cpp
+  src/cmr/crypto/sha256.cpp
   # H.264's syntax, as far as a recorder reads it: bits, NAL units, SPS, PPS, slice headers
-  src/h264/bits.cpp
-  src/h264/nal.cpp
-  src/h264/sps.cpp
-  src/h264/pps.cpp
-  src/h264/slice.cpp
+  src/cmr/h264/bits.cpp
+  src/cmr/h264/nal.cpp
+  src/cmr/h264/sps.cpp
+  src/cmr/h264/pps.cpp
+  src/cmr/h264/slice.cpp
 
   # --- reading: MP4, HLS, DASH ---
   # MP4 box reader
-  src/mp4/box.cpp
+  src/cmr/mp4/box.cpp
   # H.264 in MP4 (avcC, length prefixes) and the classic sample tables
-  src/mp4/avc.cpp
-  src/mp4/sample_table.cpp
+  src/cmr/mp4/avc.cpp
+  src/cmr/mp4/sample_table.cpp
   # fragments (moof, traf, tfhd, tfdt, trun)
-  src/mp4/fragment.cpp
+  src/cmr/mp4/fragment.cpp
   # the CMAF rules
-  src/mp4/cmaf.cpp
+  src/cmr/mp4/cmaf.cpp
   # HLS playlists
-  src/hls/playlist.cpp
+  src/cmr/hls/playlist.cpp
   # DASH manifests (and the little XML they need)
-  src/dash/xml.cpp
-  src/dash/mpd.cpp
+  src/cmr/dash/xml.cpp
+  src/cmr/dash/mpd.cpp
 
   # --- writing: CMAF segments, HLS playlists, DASH manifests ---
   # the init segment (box_writer.h is header-only)
-  src/mp4/init_segment.cpp
+  src/cmr/mp4/init_segment.cpp
   # moof + mdat
-  src/mp4/fragment_writer.cpp
+  src/cmr/mp4/fragment_writer.cpp
   # segments and chunks
-  src/mp4/segmenter.cpp
+  src/cmr/mp4/segmenter.cpp
   # filler pictures for input loss (P_Skip, grey IDR)
-  src/mp4/filler.cpp
-  src/hls/playlist_writer.cpp
-  src/dash/mpd_writer.cpp
+  src/cmr/mp4/filler.cpp
+  src/cmr/hls/playlist_writer.cpp
+  src/cmr/dash/mpd_writer.cpp
 
   # --- uploading ---
   # DASH-IF Live Media Ingest: what to upload, in which order; a receiving entity's checks
-  src/ingest/ingest.cpp
-  src/ingest/receiver.cpp
-  src/ingest/producer.cpp
+  src/cmr/ingest/ingest.cpp
+  src/cmr/ingest/receiver.cpp
+  src/cmr/ingest/producer.cpp
   # HTTP/2: frames, the connection rules, HPACK (tables generated from RFC 7541 by
   # apps/gen_hpack_tables.py), well-formed messages, the upload client — all sans I/O
-  src/http2/frame.cpp
-  src/http2/connection.cpp
-  src/http2/hpack.cpp
-  src/http2/message.cpp
-  src/http2/client.cpp
+  src/cmr/http2/frame.cpp
+  src/cmr/http2/connection.cpp
+  src/cmr/http2/hpack.cpp
+  src/cmr/http2/message.cpp
+  src/cmr/http2/client.cpp
   # TLS sessions (Mbed TLS), sans I/O; a device's own key (PSA), signing request, nonce signature
-  src/tls/session.cpp
-  src/tls/keys.cpp
+  src/cmr/tls/session.cpp
+  src/cmr/tls/keys.cpp
   # the uploader: ordered, resending uploads over one TLS + HTTP/2 connection
-  src/upload/uploader.cpp
-  src/upload/socket_driver.cpp
+  src/cmr/upload/uploader.cpp
+  src/cmr/upload/socket_driver.cpp
 
   # --- the recorder: frames in (any thread), uploads out ---
-  src/recorder/recorder.cpp
-  src/recorder/cmaf_recorder_c.cpp       # the C interface
-  src/recorder/recorder_control.cpp      # recorders driven from a control side
+  src/cmr/recorder/recorder.cpp
+  src/cmr/recorder/cmaf_recorder_c.cpp       # the C interface
+  src/cmr/recorder/recorder_control.cpp      # recorders driven from a control side
 )
 
 # Matter's Push AV, an example on top of the library: Matter's names, manifest
@@ -90,7 +90,7 @@ set(CMAF_MATTER_SOURCES
 # Only tests and tools use these: a small H.264 encoder (I_PCM, skipped
 # macroblocks) that makes test pictures. Not part of the library.
 set(CMAF_RECORDER_TEST_SUPPORT_SOURCES
-  src/h264/pcm_encoder.cpp
+  src/cmr/h264/pcm_encoder.cpp
 )
 
 # Unit tests.

@@ -4,12 +4,12 @@
 
 #include <utility>
 
-#include "hls/playlist_writer.h"
+#include "cmr/hls/playlist_writer.h"
 
 namespace matter_push_av {
 
-using wr::ingest::IngestConfig;
-using wr::ingest::IngestSession;
+using cmr::ingest::IngestConfig;
+using cmr::ingest::IngestSession;
 
 namespace {
 
@@ -22,10 +22,10 @@ bool fail(std::string* error, const std::string& text) {
 
 IngestConfig ingest_config(const ContainerOptions& o, uint64_t session_number) {
   IngestConfig c;
-  c.interface = o.interface == CmafInterface::interface1        ? wr::ingest::Interface::cmaf
-                : o.interface == CmafInterface::interface2_dash ? wr::ingest::Interface::dash
-                                                                : wr::ingest::Interface::hls;
-  c.method = wr::ingest::Method::put;                              // "PUT/POST" (S:71); the reference server takes PUT
+  c.interface = o.interface == CmafInterface::interface1        ? cmr::ingest::Interface::cmaf
+                : o.interface == CmafInterface::interface2_dash ? cmr::ingest::Interface::dash
+                                                                : cmr::ingest::Interface::hls;
+  c.method = cmr::ingest::Method::put;                              // "PUT/POST" (S:71); the reference server takes PUT
   c.naming.prefix = "session_" + std::to_string(session_number) + "/";  // S:85
   c.naming.init = "$RepresentationID$/$RepresentationID$.init";    // S:156, 174
   c.naming.media = "$RepresentationID$/segment_$Number$.m4s";      // S:89-107
@@ -37,13 +37,13 @@ IngestConfig ingest_config(const ContainerOptions& o, uint64_t session_number) {
   c.segments.chunk_ms = o.chunk_duration_ms;
   c.segments.first_segment = kFirstSegment;                        // S:95
   c.cmaf_mpd = false;                                              // Interface-1: no manifest (S:276)
-  c.manifest_updates = wr::ingest::ManifestUpdates::start_and_end; // S:148-180
-  c.playlist_type = wr::hls::PlaylistType::event;                  // S:173: EVENT, no segments yet
-  c.final_playlist_type = wr::hls::PlaylistType::event;            // S:180: every #EXTINF, ENDLIST last
+  c.manifest_updates = cmr::ingest::ManifestUpdates::start_and_end; // S:148-180
+  c.playlist_type = cmr::hls::PlaylistType::event;                  // S:173: EVENT, no segments yet
+  c.final_playlist_type = cmr::hls::PlaylistType::event;            // S:180: every #EXTINF, ENDLIST last
   return c;
 }
 
-Transport::Transport(TransportConfig config, wr::ingest::UploadSink& sink) : config_(std::move(config)), sink_(sink) {}
+Transport::Transport(TransportConfig config, cmr::ingest::UploadSink& sink) : config_(std::move(config)), sink_(sink) {}
 Transport::~Transport() = default;
 
 bool Transport::validate(const TransportConfig& c, std::string* error) {
@@ -81,18 +81,18 @@ bool Transport::open_session(uint64_t first_decode_time, int64_t utc_ms, std::st
     ic.mpd_final_nominal = config_.upstream_nominal;
   }
   if (config_.reference_server) {  // the reference server's older HLS rule (C1.15f)
-    ic.playlist_type = wr::hls::PlaylistType::none;
-    ic.final_playlist_type = wr::hls::PlaylistType::vod;
+    ic.playlist_type = cmr::hls::PlaylistType::none;
+    ic.final_playlist_type = cmr::hls::PlaylistType::vod;
   }
   if (config_.options.interface == CmafInterface::interface2_hls) {
     // S:179: every HLS segment carries its #EXTINF duration, as #EXTINF writes it ("4.00000").
-    ic.on_segment = [](const wr::ingest::SegmentUpload& s, wr::ingest::Upload& u) {
-      u.headers.push_back({"X-EXTINF-duration", wr::hls::format_duration(s.segment.duration, s.timescale)});
+    ic.on_segment = [](const cmr::ingest::SegmentUpload& s, cmr::ingest::Upload& u) {
+      u.headers.push_back({"X-EXTINF-duration", cmr::hls::format_duration(s.segment.duration, s.timescale)});
     };
   }
   session_ = std::make_unique<IngestSession>(ic, sink_);
   for (const VideoStream& v : config_.video) {
-    wr::ingest::TrackConfig t = v.track;
+    cmr::ingest::TrackConfig t = v.track;
     t.id = v.name;
     if (!session_->add_track(t, error)) return false;
   }

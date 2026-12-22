@@ -14,13 +14,13 @@
 #include <string>
 #include <vector>
 
-#include "core/bytes.h"
-#include "ingest/ingest.h"
-#include "mp4/avc.h"
-#include "mp4/init_segment.h"
-#include "mp4/segmenter.h"
+#include "cmr/core/bytes.h"
+#include "cmr/ingest/ingest.h"
+#include "cmr/mp4/avc.h"
+#include "cmr/mp4/init_segment.h"
+#include "cmr/mp4/segmenter.h"
 
-namespace wr::tool {
+namespace cmr::tool {
 
 namespace fs = std::filesystem;
 
@@ -156,4 +156,4 @@ class FolderSink : public ingest::UploadSink {
   unsigned n_ = 0;
 };
 
-}  // namespace wr::tool
+}  // namespace cmr::tool

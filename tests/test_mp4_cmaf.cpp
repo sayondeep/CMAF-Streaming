@@ -1,4 +1,4 @@
-// Step C1.5 — the CMAF rules (src/mp4/cmaf.h), on hand-made files that break
+// Step C1.5 — the CMAF rules (src/cmr/mp4/cmaf.h), on hand-made files that break
 // one rule each, and on two real streams.
 //
 // tests/data/dash_bbb_init.mp4, dash_bbb_seg_1.m4s: header and first segment
@@ -8,8 +8,8 @@
 #include <string>
 #include <vector>
 
-#include "mp4/cmaf.h"
-#include "mp4/sample_table.h"
+#include "cmr/mp4/cmaf.h"
+#include "cmr/mp4/sample_table.h"
 #include "mp4_build.h"
 #include "test.h"
 #include "test_data.h"
