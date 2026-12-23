@@ -1,0 +1,81 @@
+# CI — every push and pull request.
+#
+#   desktop    build the library, its tools and the unit tests, and run the tests (macOS and Linux)
+#   sanitizers the same tests under AddressSanitizer + UndefinedBehaviorSanitizer: the recorder
+#              parses what it did not write (MP4 boxes, HTTP/2 frames, HPACK, TLS records,
+#              playlists, manifests), so memory errors must fail the build
+#   esp32      build the ESP32-P4 test app (test_apps/unit_tests) with ESP-IDF 6.0 and 6.2
+#
+# What CI can NOT do: run on the board, or against Matter's reference server and the DASH-IF
+# receivers. Those stay manual: test_apps/unit_tests on a P4, apps/pavs_check.py,
+# apps/receivers_check.py (see docs/LOG.md for the last results).
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: desktop (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Warnings are errors on macOS (clang), as they are in the ESP-IDF build.
+          - os: macos-latest
+            flags: -Werror
+          - os: ubuntu-24.04
+            flags: ""
+    steps:
+      - uses: actions/checkout@v4
+      # The first configure downloads Mbed TLS 4.1.1 (cmake/mbedtls.cmake).
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_CXX_FLAGS=${{ matrix.flags }}"
+      - name: Build
+        run: cmake --build build -j 4
+      - name: Unit tests
+        run: ./build/tests
+
+  sanitizers:
+    name: unit tests with ASan + UBSan
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: >
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+          "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+      - name: Build
+        run: cmake --build build -j 4 --target tests
+      - name: Unit tests
+        run: ./build/tests
+
+  esp32:
+    name: esp32p4 test app (ESP-IDF ${{ matrix.idf }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # v6.0.3: what the test app runs on the board (and the esp-matter camera uses);
+        # release-v6.2: what CoreRTC's ESP32 apps build the component with.
+        idf: [v6.0.3, release-v6.2]
+    steps:
+      - uses: actions/checkout@v4
+      # Inside the espressif/idf Docker image; target, flash, PSRAM and partitions come from
+      # test_apps/unit_tests/sdkconfig.defaults.
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: ${{ matrix.idf }}
+          target: esp32p4
+          path: test_apps/unit_tests
